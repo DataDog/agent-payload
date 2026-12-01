@@ -136,7 +136,7 @@ message Connections {
 message Connection {
   reserved 2, 3, 4, 7, 8, 9, 12, 13, 14, 15, 35;
   // Please update when adding fields
-  // next identifier: 67
+  // next identifier: 68
 
   int32 pid = 1;
   Addr laddr = 5; // Local address
@@ -260,6 +260,36 @@ message Connection {
   // connection (laddr.containerId) to the container owning the socket's network namespace, for example a pod
   // whose traffic a node-level proxy handles. Empty when the connection wasn't reattributed.
   string netnsOriginalContainerId = 66;
+
+  // proxyTunnels summarizes the HBONE tunnels (e.g. Istio ambient ztunnel) carried over this socket, one entry per
+  // (role, sourceWorkload, tunnelDestination, destinationService) seen during the agent interval.
+  repeated ProxyTunnel proxyTunnels = 67;
+}
+
+// ProxyTunnel is an aggregate of the proxy tunnels (HBONE CONNECT requests) observed on one socket for a given
+// (role, sourceWorkload, tunnelDestination, destinationService) key.
+message ProxyTunnel {
+  // Please update when adding fields
+  // next identifier: 8
+
+  enum Role {
+    unspecified = 0;
+    originate = 1; // this socket opened the tunnels (sent the CONNECT)
+    terminate = 2; // this socket accepted the tunnels (received the CONNECT)
+  }
+
+  Role role = 1;
+  // SPIFFE identity or workload name of the tunnel's source, from the CONNECT
+  string sourceWorkload = 2;
+  // original destination ip:port from the CONNECT :authority
+  string tunnelDestination = 3;
+  // service hostname from the forwarded host= value
+  string destinationService = 4;
+  uint64 bytesSent = 5;
+  // reserved for later; currently left 0
+  uint64 bytesReceived = 6;
+  // tunnels opened in this agent interval for this aggregate key
+  uint32 tunnelCount = 7;
 }
 
 message NetworkPath {

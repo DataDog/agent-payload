@@ -868,6 +868,7 @@ type ConnectionBuilder struct {
 	connection_DnsStatsByDomainOffsetByQueryTypeEntryBuilder Connection_DnsStatsByDomainOffsetByQueryTypeEntryBuilder
 	connection_TcpFailuresByErrCodeEntryBuilder              Connection_TcpFailuresByErrCodeEntryBuilder
 	networkPathBuilder                                       NetworkPathBuilder
+	proxyTunnelBuilder                                       ProxyTunnelBuilder
 }
 
 func NewConnectionBuilder(writer io.Writer) *ConnectionBuilder {
@@ -1382,6 +1383,16 @@ func (x *ConnectionBuilder) SetNetnsOriginalContainerId(v string) {
 	x.scratch = protowire.AppendString(x.scratch, v)
 	x.writer.Write(x.scratch)
 }
+func (x *ConnectionBuilder) AddProxyTunnels(cb func(w *ProxyTunnelBuilder)) {
+	x.buf.Reset()
+	x.proxyTunnelBuilder.writer = &x.buf
+	x.proxyTunnelBuilder.scratch = x.scratch
+	cb(&x.proxyTunnelBuilder)
+	x.scratch = protowire.AppendVarint(x.scratch[:0], 0x21a)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(x.buf.Len()))
+	x.writer.Write(x.scratch)
+	x.writer.Write(x.buf.Bytes())
+}
 
 type Connection_DnsCountByRcodeEntryBuilder struct {
 	writer  io.Writer
@@ -1555,6 +1566,84 @@ func (x *Connection_TcpFailuresByErrCodeEntryBuilder) SetValue(v uint32) {
 	}
 	x.scratch = x.scratch[:0]
 	x.scratch = protowire.AppendVarint(x.scratch, 0x10)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+
+type ProxyTunnelBuilder struct {
+	writer  io.Writer
+	buf     bytes.Buffer
+	scratch []byte
+}
+
+func NewProxyTunnelBuilder(writer io.Writer) *ProxyTunnelBuilder {
+	return &ProxyTunnelBuilder{
+		writer: writer,
+	}
+}
+func (x *ProxyTunnelBuilder) Reset(writer io.Writer) {
+	x.buf.Reset()
+	x.writer = writer
+}
+func (x *ProxyTunnelBuilder) SetRole(v uint64) {
+	if v == 0 {
+		return
+	}
+	x.scratch = protowire.AppendVarint(x.scratch[:0], 0x8)
+	x.scratch = protowire.AppendVarint(x.scratch, v)
+	x.writer.Write(x.scratch)
+}
+func (x *ProxyTunnelBuilder) SetSourceWorkload(v string) {
+	if v == "" {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x12)
+	x.scratch = protowire.AppendString(x.scratch, v)
+	x.writer.Write(x.scratch)
+}
+func (x *ProxyTunnelBuilder) SetTunnelDestination(v string) {
+	if v == "" {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x1a)
+	x.scratch = protowire.AppendString(x.scratch, v)
+	x.writer.Write(x.scratch)
+}
+func (x *ProxyTunnelBuilder) SetDestinationService(v string) {
+	if v == "" {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x22)
+	x.scratch = protowire.AppendString(x.scratch, v)
+	x.writer.Write(x.scratch)
+}
+func (x *ProxyTunnelBuilder) SetBytesSent(v uint64) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x28)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *ProxyTunnelBuilder) SetBytesReceived(v uint64) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x30)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *ProxyTunnelBuilder) SetTunnelCount(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x38)
 	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
 	x.writer.Write(x.scratch)
 }
