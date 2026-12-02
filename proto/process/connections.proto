@@ -136,7 +136,7 @@ message Connections {
 message Connection {
   reserved 2, 3, 4, 7, 8, 9, 12, 13, 14, 15, 35;
   // Please update when adding fields
-  // next identifier: 67
+  // next identifier: 73
 
   int32 pid = 1;
   Addr laddr = 5; // Local address
@@ -260,6 +260,43 @@ message Connection {
   // connection (laddr.containerId) to the container owning the socket's network namespace, for example a pod
   // whose traffic a node-level proxy handles. Empty when the connection wasn't reattributed.
   string netnsOriginalContainerId = 66;
+
+  // TCP congestion context. All fields are zero/unset when not collected
+  // (opt-in in system-probe) or unsupported by the kernel; zero means unknown.
+
+  // Congestion control algorithm in use on this connection.
+  TcpCongestionControl tcpCongestionControl = 67;
+
+  // Maximum segment size in bytes (tcp_sock mss_cache) at the last check.
+  uint32 tcpMss = 68;
+
+  // Congestion window and slow start threshold, in segments, at the last check.
+  uint32 tcpCwnd = 69;
+  uint32 tcpSsthresh = 70;
+
+  // Segments sent and retransmitted since the last check, attributed to the TCP
+  // congestion state (icsk_ca_state) the connection was in when they were sent.
+  // Their interpretation may need to be adjusted per tcpCongestionControl.
+  TcpCaStateCounts lastTcpSegsOutByState = 71;
+  TcpCaStateCounts lastTcpRetransByState = 72;
+}
+
+// TcpCongestionControl is the congestion control algorithm of a connection.
+enum TcpCongestionControl {
+  TCP_CC_UNKNOWN = 0; // not collected, or an algorithm we do not recognize
+  TCP_CC_RENO = 1;
+  TCP_CC_CUBIC = 2;
+  TCP_CC_BBR = 3;
+  TCP_CC_OTHER = 4; // recognized as a congestion control, but not one listed here
+}
+
+// TcpCaStateCounts holds one counter per Linux TCP congestion state (icsk_ca_state).
+message TcpCaStateCounts {
+  uint32 open = 1;
+  uint32 disorder = 2;
+  uint32 cwr = 3;
+  uint32 recovery = 4;
+  uint32 loss = 5;
 }
 
 message NetworkPath {
