@@ -1630,7 +1630,7 @@ func (x *TcpCaStateCountsBuilder) Reset(writer io.Writer) {
 	x.buf.Reset()
 	x.writer = writer
 }
-func (x *TcpCaStateCountsBuilder) SetOpen(v uint32) {
+func (x *TcpCaStateCountsBuilder) SetUnknown(v uint32) {
 	if v == 0 {
 		return
 	}
@@ -1639,7 +1639,7 @@ func (x *TcpCaStateCountsBuilder) SetOpen(v uint32) {
 	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
 	x.writer.Write(x.scratch)
 }
-func (x *TcpCaStateCountsBuilder) SetDisorder(v uint32) {
+func (x *TcpCaStateCountsBuilder) SetOpen(v uint32) {
 	if v == 0 {
 		return
 	}
@@ -1648,7 +1648,7 @@ func (x *TcpCaStateCountsBuilder) SetDisorder(v uint32) {
 	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
 	x.writer.Write(x.scratch)
 }
-func (x *TcpCaStateCountsBuilder) SetCwr(v uint32) {
+func (x *TcpCaStateCountsBuilder) SetDisorder(v uint32) {
 	if v == 0 {
 		return
 	}
@@ -1657,7 +1657,7 @@ func (x *TcpCaStateCountsBuilder) SetCwr(v uint32) {
 	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
 	x.writer.Write(x.scratch)
 }
-func (x *TcpCaStateCountsBuilder) SetRecovery(v uint32) {
+func (x *TcpCaStateCountsBuilder) SetCwr(v uint32) {
 	if v == 0 {
 		return
 	}
@@ -1666,12 +1666,21 @@ func (x *TcpCaStateCountsBuilder) SetRecovery(v uint32) {
 	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
 	x.writer.Write(x.scratch)
 }
-func (x *TcpCaStateCountsBuilder) SetLoss(v uint32) {
+func (x *TcpCaStateCountsBuilder) SetRecovery(v uint32) {
 	if v == 0 {
 		return
 	}
 	x.scratch = x.scratch[:0]
 	x.scratch = protowire.AppendVarint(x.scratch, 0x28)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *TcpCaStateCountsBuilder) SetLoss(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x30)
 	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
 	x.writer.Write(x.scratch)
 }

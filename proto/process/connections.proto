@@ -288,15 +288,20 @@ enum TcpCongestionControl {
   TCP_CC_CUBIC = 2;
   TCP_CC_BBR = 3;
   TCP_CC_OTHER = 4; // recognized as a congestion control, but not one listed here
+  TCP_CC_DCTCP = 5;
+  TCP_CC_HTCP = 6;
+  TCP_CC_VEGAS = 7;
+  TCP_CC_WESTWOOD = 8;
 }
 
 // TcpCaStateCounts holds one counter per Linux TCP congestion state (icsk_ca_state).
 message TcpCaStateCounts {
-  uint32 open = 1;
-  uint32 disorder = 2;
-  uint32 cwr = 3;
-  uint32 recovery = 4;
-  uint32 loss = 5;
+  uint32 unknown = 1; // state outside the known range, or not readable
+  uint32 open = 2;
+  uint32 disorder = 3;
+  uint32 cwr = 4;
+  uint32 recovery = 5;
+  uint32 loss = 6;
 }
 
 message NetworkPath {
