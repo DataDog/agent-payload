@@ -269,7 +269,8 @@ message Connection {
   string netnsOriginalContainerId = 66;
 
   // proxyTunnelAggregates summarizes the HBONE tunnels carried over this socket, one entry per
-  // (role, sourceWorkload, sourceNamespace, tunnelDestination, destinationService, peerDestination, proxyType).
+  // (role, sourceWorkload, sourceNamespace, originalSourceIp, tunnelDestination, destinationService, peerDestination,
+  // proxyType).
   // Internal format: filled by network-resolver from the ProxyTunnel records joined to this connection, for network-logger.
   repeated ProxyTunnelAggregate proxyTunnelAggregates = 67;
 }
@@ -278,7 +279,7 @@ message Connection {
 // given key. Internal format built by network-resolver; the agent sends individual ProxyTunnel records instead.
 message ProxyTunnelAggregate {
   // Please update when adding fields
-  // next identifier: 11
+  // next identifier: 12
 
   enum Role {
     unspecified = 0;
@@ -305,6 +306,9 @@ message ProxyTunnelAggregate {
   ProxyType proxyType = 9;
   // real backend ip:port behind a waypoint, from ProxyTunnel.peerDestination when inbound and outbound tunnels are paired
   string peerDestination = 10;
+  // IP of the tunnel's original source, without port: the IP part of ProxyTunnel.originalSource. Lets consumers check
+  // the client identity when sourceWorkload is empty (Istio's baggage header is off by default).
+  string originalSourceIp = 11;
 }
 
 message NetworkPath {

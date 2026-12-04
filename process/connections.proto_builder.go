@@ -1717,6 +1717,15 @@ func (x *ProxyTunnelAggregateBuilder) SetPeerDestination(v string) {
 	x.scratch = protowire.AppendString(x.scratch, v)
 	x.writer.Write(x.scratch)
 }
+func (x *ProxyTunnelAggregateBuilder) SetOriginalSourceIp(v string) {
+	if v == "" {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x5a)
+	x.scratch = protowire.AppendString(x.scratch, v)
+	x.writer.Write(x.scratch)
+}
 
 type NetworkPathBuilder struct {
 	writer  io.Writer
