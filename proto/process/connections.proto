@@ -560,6 +560,11 @@ message ProxyTunnel {
   ProxyTunnelCloseReason closeReason = 20;
   uint64 lastBytesSent = 21;
   uint64 lastBytesReceived = 22;
+
+  // Cross-waypoint pairing fields (populated on Envoy waypoints when inbound & outbound
+  // HBONE tunnels are paired, e.g., via L4 payload fingerprinting).
+  string peerDestination = 23;
+  uint32 peerStreamId = 24;
 }
 
 // ProxyL7Request represents an Envoy sidecar mTLS or waypoint inner-HBONE L7 request
@@ -585,4 +590,14 @@ message ProxyL7Request {
   string xRequestId = 16;
   uint64 timestampNs = 17;
   uint64 bytes = 18;
+
+  // Inner application request/response bytes excluding Envoy-injected mesh headers and TLS framing.
+  uint64 requestBytes = 19;
+  uint64 responseBytes = 20;
+
+  // Cross-waypoint correlation fields (populated on Envoy waypoints when inbound & outbound
+  // inner-HBONE L7 requests are paired).
+  string originalSource = 21;
+  string tunnelDestination = 22;
+  uint32 peerOuterStreamId = 23;
 }
