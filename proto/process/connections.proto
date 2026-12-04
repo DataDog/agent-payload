@@ -143,7 +143,7 @@ message Connections {
 message Connection {
   reserved 2, 3, 4, 7, 8, 9, 12, 13, 14, 15, 35;
   // Please update when adding fields
-  // next identifier: 67
+  // next identifier: 68
 
   int32 pid = 1;
   Addr laddr = 5; // Local address
@@ -267,6 +267,48 @@ message Connection {
   // connection (laddr.containerId) to the container owning the socket's network namespace, for example a pod
   // whose traffic a node-level proxy handles. Empty when the connection wasn't reattributed.
   string netnsOriginalContainerId = 66;
+
+  // proxyTunnelAggregates summarizes the HBONE tunnels carried over this socket, one entry per
+  // (role, sourceWorkload, sourceNamespace, originalSourceIp, tunnelDestination, destinationService, peerDestination,
+  // proxyType).
+  // Internal format: filled by network-resolver from the ProxyTunnel records joined to this connection, for network-logger.
+  repeated ProxyTunnelAggregate proxyTunnelAggregates = 67;
+}
+
+// ProxyTunnelAggregate aggregates the ProxyTunnel records (HBONE CONNECT tunnels) joined to one Connection for a
+// given key. Internal format built by network-resolver; the agent sends individual ProxyTunnel records instead.
+message ProxyTunnelAggregate {
+  // Please update when adding fields
+  // next identifier: 12
+
+  enum Role {
+    unspecified = 0;
+    originate = 1; // this socket opened the tunnels (sent the CONNECT)
+    terminate = 2; // this socket accepted the tunnels (received the CONNECT)
+  }
+
+  Role role = 1;
+  // SPIFFE identity or workload name of the tunnel's source, from the CONNECT
+  string sourceWorkload = 2;
+  // original destination ip:port from the CONNECT :authority
+  string tunnelDestination = 3;
+  // service hostname from the forwarded host= value
+  string destinationService = 4;
+  // sum of ProxyTunnel.lastBytesSent over the aggregated tunnels
+  uint64 bytesSent = 5;
+  // sum of ProxyTunnel.lastBytesReceived over the aggregated tunnels
+  uint64 bytesReceived = 6;
+  // tunnels opened in this agent interval for this aggregate key
+  uint32 tunnelCount = 7;
+  // namespace of the tunnel's source workload, from the CONNECT
+  string sourceNamespace = 8;
+  // proxy that carried the tunnels (ztunnel or Envoy waypoint)
+  ProxyType proxyType = 9;
+  // real backend ip:port behind a waypoint, from ProxyTunnel.peerDestination when inbound and outbound tunnels are paired
+  string peerDestination = 10;
+  // IP of the tunnel's original source, without port: the IP part of ProxyTunnel.originalSource. Lets consumers check
+  // the client identity when sourceWorkload is empty (Istio's baggage header is off by default).
+  string originalSourceIp = 11;
 }
 
 message NetworkPath {
