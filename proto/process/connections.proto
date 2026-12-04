@@ -9,7 +9,7 @@ package datadog.process_agent;
 message CollectorConnections {
   reserved 1, 4, 7, 9, 13, 32, 33;
   // Please update when adding fields
-  // next identifier:  49
+  // next identifier:  51
 
   // the detected hostname for the agent that collected these connections
   string hostName = 2;
@@ -112,6 +112,11 @@ message CollectorConnections {
 
   // resolvConfs stores resolv.conf data corresponding to Connection.resolvConfIdx
   repeated string resolvConfs = 48;
+
+  // Decoupled CNM proxy flow-stitching attribution records (HBONE tunnels & Envoy L7 requests),
+  // carrying the proxy socket's CNM-normalized 5-tuple for deterministic joins.
+  repeated ProxyTunnel proxyTunnels = 49;
+  repeated ProxyL7Request proxyL7Requests = 50;
 }
 
 // Connections is only used to communicate between the process agent and system-probe.
@@ -130,6 +135,8 @@ message Connections {
   map<string, COREResult> CORETelemetryByAsset = 11;
   repeated string PrebuiltEBPFAssets = 12;
   repeated string resolvConfs = 13;
+  repeated ProxyTunnel proxyTunnels = 14;
+  repeated ProxyL7Request proxyL7Requests = 15;
 }
 
 
@@ -261,16 +268,17 @@ message Connection {
   // whose traffic a node-level proxy handles. Empty when the connection wasn't reattributed.
   string netnsOriginalContainerId = 66;
 
-  // proxyTunnels summarizes the HBONE tunnels (e.g. Istio ambient ztunnel) carried over this socket, one entry per
-  // (role, sourceWorkload, tunnelDestination, destinationService) seen during the agent interval.
-  repeated ProxyTunnel proxyTunnels = 67;
+  // proxyTunnelAggregates summarizes the HBONE tunnels carried over this socket, one entry per
+  // (role, sourceWorkload, sourceNamespace, tunnelDestination, destinationService, peerDestination, proxyType).
+  // Internal format: filled by network-resolver from the ProxyTunnel records joined to this connection, for network-logger.
+  repeated ProxyTunnelAggregate proxyTunnelAggregates = 67;
 }
 
-// ProxyTunnel is an aggregate of the proxy tunnels (HBONE CONNECT requests) observed on one socket for a given
-// (role, sourceWorkload, tunnelDestination, destinationService) key.
-message ProxyTunnel {
+// ProxyTunnelAggregate aggregates the ProxyTunnel records (HBONE CONNECT tunnels) joined to one Connection for a
+// given key. Internal format built by network-resolver; the agent sends individual ProxyTunnel records instead.
+message ProxyTunnelAggregate {
   // Please update when adding fields
-  // next identifier: 8
+  // next identifier: 11
 
   enum Role {
     unspecified = 0;
@@ -285,11 +293,18 @@ message ProxyTunnel {
   string tunnelDestination = 3;
   // service hostname from the forwarded host= value
   string destinationService = 4;
+  // sum of ProxyTunnel.lastBytesSent over the aggregated tunnels
   uint64 bytesSent = 5;
-  // reserved for later; currently left 0
+  // sum of ProxyTunnel.lastBytesReceived over the aggregated tunnels
   uint64 bytesReceived = 6;
   // tunnels opened in this agent interval for this aggregate key
   uint32 tunnelCount = 7;
+  // namespace of the tunnel's source workload, from the CONNECT
+  string sourceNamespace = 8;
+  // proxy that carried the tunnels (ztunnel or Envoy waypoint)
+  ProxyType proxyType = 9;
+  // real backend ip:port behind a waypoint, from ProxyTunnel.peerDestination when inbound and outbound tunnels are paired
+  string peerDestination = 10;
 }
 
 message NetworkPath {
@@ -531,4 +546,96 @@ message PublicIpMetadata {
   string cloudProvider = 2;
   string region = 3;
   repeated string tags = 4;
+}
+
+enum ProxyType {
+  proxyTypeUnknown = 0;
+  proxyTypeEnvoy = 1;
+  proxyTypeZtunnel = 2;
+}
+
+enum ProxyTunnelCloseReason {
+  tunnelCloseReasonNone = 0;
+  tunnelCloseReasonRstStream = 1;
+  tunnelCloseReasonEndStream = 2;
+  tunnelCloseReasonGoAway = 3;
+  tunnelCloseReasonCloseNotify = 4;
+  tunnelCloseReasonSslShutdown = 5;
+}
+
+enum ProxyL7Protocol {
+  proxyL7ProtocolUnknown = 0;
+  proxyL7ProtocolHTTP1 = 1;
+  proxyL7ProtocolHTTP2 = 2;
+  proxyL7ProtocolOpaqueTCP = 3;
+}
+
+// ProxyTunnel represents an HBONE CONNECT tunnel multiplexed over a proxy socket,
+// carrying the proxy socket's CNM-normalized 5-tuple for deterministic stitching.
+message ProxyTunnel {
+  Addr laddr = 1;
+  Addr raddr = 2;
+  ConnectionFamily family = 3;
+  uint32 netNS = 4;
+  int32 pid = 5;
+
+  ProxyType proxyType = 6;
+  ConnectionDirection direction = 7;
+  uint32 streamId = 8;
+
+  string tunnelDestination = 9;
+  string originalSource = 10;
+  string destinationService = 11;
+  string sourceWorkload = 12;
+  string sourceNamespace = 13;
+  string sourceCluster = 14;
+  string traceparent = 15;
+  ProxyL7Protocol innerProtocol = 16;
+
+  uint64 openTimestampNs = 17;
+  uint64 closeTimestampNs = 18;
+  bool closed = 19;
+  ProxyTunnelCloseReason closeReason = 20;
+  uint64 lastBytesSent = 21;
+  uint64 lastBytesReceived = 22;
+
+  // Cross-waypoint pairing fields (populated on Envoy waypoints when inbound & outbound
+  // HBONE tunnels are paired, e.g., via L4 payload fingerprinting).
+  string peerDestination = 23;
+  uint32 peerStreamId = 24;
+}
+
+// ProxyL7Request represents an Envoy sidecar mTLS or waypoint inner-HBONE L7 request
+// attribution record bound to its proxy socket 5-tuple.
+message ProxyL7Request {
+  Addr laddr = 1;
+  Addr raddr = 2;
+  ConnectionFamily family = 3;
+  uint32 netNS = 4;
+  int32 pid = 5;
+
+  ProxyType proxyType = 6;
+  ConnectionDirection direction = 7;
+  ProxyL7Protocol protocol = 8;
+  uint32 outerStreamId = 9;
+  uint32 streamId = 10;
+
+  string method = 11;
+  string host = 12;
+  string path = 13;
+  string xForwardedFor = 14;
+  string traceparent = 15;
+  string xRequestId = 16;
+  uint64 timestampNs = 17;
+  uint64 bytes = 18;
+
+  // Inner application request/response bytes excluding Envoy-injected mesh headers and TLS framing.
+  uint64 requestBytes = 19;
+  uint64 responseBytes = 20;
+
+  // Cross-waypoint correlation fields (populated on Envoy waypoints when inbound & outbound
+  // inner-HBONE L7 requests are paired).
+  string originalSource = 21;
+  string tunnelDestination = 22;
+  uint32 peerOuterStreamId = 23;
 }
