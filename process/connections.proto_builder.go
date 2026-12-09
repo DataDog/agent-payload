@@ -868,6 +868,7 @@ type ConnectionBuilder struct {
 	connection_DnsStatsByDomainOffsetByQueryTypeEntryBuilder Connection_DnsStatsByDomainOffsetByQueryTypeEntryBuilder
 	connection_TcpFailuresByErrCodeEntryBuilder              Connection_TcpFailuresByErrCodeEntryBuilder
 	networkPathBuilder                                       NetworkPathBuilder
+	tcpCaStateCountsBuilder                                  TcpCaStateCountsBuilder
 }
 
 func NewConnectionBuilder(writer io.Writer) *ConnectionBuilder {
@@ -1382,6 +1383,61 @@ func (x *ConnectionBuilder) SetNetnsOriginalContainerId(v string) {
 	x.scratch = protowire.AppendString(x.scratch, v)
 	x.writer.Write(x.scratch)
 }
+func (x *ConnectionBuilder) SetTcpCongestionControl(v uint64) {
+	if v == 0 {
+		return
+	}
+	x.scratch = protowire.AppendVarint(x.scratch[:0], 0x218)
+	x.scratch = protowire.AppendVarint(x.scratch, v)
+	x.writer.Write(x.scratch)
+}
+func (x *ConnectionBuilder) SetTcpMss(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x220)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *ConnectionBuilder) SetTcpCwnd(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x228)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *ConnectionBuilder) SetTcpSsthresh(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x230)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *ConnectionBuilder) SetLastTcpSegsOutByState(cb func(w *TcpCaStateCountsBuilder)) {
+	x.buf.Reset()
+	x.tcpCaStateCountsBuilder.writer = &x.buf
+	x.tcpCaStateCountsBuilder.scratch = x.scratch
+	cb(&x.tcpCaStateCountsBuilder)
+	x.scratch = protowire.AppendVarint(x.scratch[:0], 0x23a)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(x.buf.Len()))
+	x.writer.Write(x.scratch)
+	x.writer.Write(x.buf.Bytes())
+}
+func (x *ConnectionBuilder) SetLastTcpRetransByState(cb func(w *TcpCaStateCountsBuilder)) {
+	x.buf.Reset()
+	x.tcpCaStateCountsBuilder.writer = &x.buf
+	x.tcpCaStateCountsBuilder.scratch = x.scratch
+	cb(&x.tcpCaStateCountsBuilder)
+	x.scratch = protowire.AppendVarint(x.scratch[:0], 0x242)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(x.buf.Len()))
+	x.writer.Write(x.scratch)
+	x.writer.Write(x.buf.Bytes())
+}
 
 type Connection_DnsCountByRcodeEntryBuilder struct {
 	writer  io.Writer
@@ -1555,6 +1611,76 @@ func (x *Connection_TcpFailuresByErrCodeEntryBuilder) SetValue(v uint32) {
 	}
 	x.scratch = x.scratch[:0]
 	x.scratch = protowire.AppendVarint(x.scratch, 0x10)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+
+type TcpCaStateCountsBuilder struct {
+	writer  io.Writer
+	buf     bytes.Buffer
+	scratch []byte
+}
+
+func NewTcpCaStateCountsBuilder(writer io.Writer) *TcpCaStateCountsBuilder {
+	return &TcpCaStateCountsBuilder{
+		writer: writer,
+	}
+}
+func (x *TcpCaStateCountsBuilder) Reset(writer io.Writer) {
+	x.buf.Reset()
+	x.writer = writer
+}
+func (x *TcpCaStateCountsBuilder) SetUnknown(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x8)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *TcpCaStateCountsBuilder) SetOpen(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x10)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *TcpCaStateCountsBuilder) SetDisorder(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x18)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *TcpCaStateCountsBuilder) SetCwr(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x20)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *TcpCaStateCountsBuilder) SetRecovery(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x28)
+	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
+	x.writer.Write(x.scratch)
+}
+func (x *TcpCaStateCountsBuilder) SetLoss(v uint32) {
+	if v == 0 {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0x30)
 	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
 	x.writer.Write(x.scratch)
 }
