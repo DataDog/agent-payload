@@ -2883,6 +2883,15 @@ func (x *ProxyTunnelBuilder) SetPeerStreamId(v uint32) {
 	x.scratch = protowire.AppendVarint(x.scratch, uint64(v))
 	x.writer.Write(x.scratch)
 }
+func (x *ProxyTunnelBuilder) SetSourceContainerId(v string) {
+	if v == "" {
+		return
+	}
+	x.scratch = x.scratch[:0]
+	x.scratch = protowire.AppendVarint(x.scratch, 0xca)
+	x.scratch = protowire.AppendString(x.scratch, v)
+	x.writer.Write(x.scratch)
+}
 
 type ProxyL7RequestBuilder struct {
 	writer      io.Writer

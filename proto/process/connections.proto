@@ -607,6 +607,11 @@ message ProxyTunnel {
   // HBONE tunnels are paired, e.g., via L4 payload fingerprinting).
   string peerDestination = 23;
   uint32 peerStreamId = 24;
+
+  // Container ID of the application connection this stream carries, as the agent resolves it from the
+  // stream's forwarded for= address. Empty when the agent couldn't tell (no forwarded address, or no
+  // single matching container).
+  string sourceContainerId = 25;
 }
 
 // ProxyL7Request represents an Envoy sidecar mTLS or waypoint inner-HBONE L7 request
