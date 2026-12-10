@@ -169,6 +169,8 @@ message ProcessActivityNode {
     repeated SyscallNode syscall_nodes = 12;
     repeated NetworkDeviceNode network_devices = 13;
     repeated CapabilityNode capability_nodes = 15;
+    // syscalls that the seccomp filters of the process prevented from running
+    repeated SyscallNode blocked_syscall_nodes = 16;
 }
 
 // UnattributedActivity is the activity of the workload that couldn't be attached to a process of the tree, for example
@@ -183,6 +185,8 @@ message UnattributedActivity {
     repeated SyscallNode syscall_nodes = 6;
     repeated NetworkDeviceNode network_devices = 7;
     repeated CapabilityNode capability_nodes = 8;
+    // syscalls that the seccomp filters of the process prevented from running
+    repeated SyscallNode blocked_syscall_nodes = 9;
 }
 
 message ProcessInfo {

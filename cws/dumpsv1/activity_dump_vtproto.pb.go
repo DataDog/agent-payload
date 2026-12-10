@@ -1198,6 +1198,20 @@ func (m *ProcessActivityNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if len(m.BlockedSyscallNodes) > 0 {
+		for iNdEx := len(m.BlockedSyscallNodes) - 1; iNdEx >= 0; iNdEx-- {
+			size, err := m.BlockedSyscallNodes[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = encodeVarint(dAtA, i, uint64(size))
+			i--
+			dAtA[i] = 0x1
+			i--
+			dAtA[i] = 0x82
+		}
+	}
 	if len(m.CapabilityNodes) > 0 {
 		for iNdEx := len(m.CapabilityNodes) - 1; iNdEx >= 0; iNdEx-- {
 			size, err := m.CapabilityNodes[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
@@ -1392,6 +1406,18 @@ func (m *UnattributedActivity) MarshalToSizedBufferVT(dAtA []byte) (int, error) 
 	if m.unknownFields != nil {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
+	}
+	if len(m.BlockedSyscallNodes) > 0 {
+		for iNdEx := len(m.BlockedSyscallNodes) - 1; iNdEx >= 0; iNdEx-- {
+			size, err := m.BlockedSyscallNodes[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = encodeVarint(dAtA, i, uint64(size))
+			i--
+			dAtA[i] = 0x4a
+		}
 	}
 	if len(m.CapabilityNodes) > 0 {
 		for iNdEx := len(m.CapabilityNodes) - 1; iNdEx >= 0; iNdEx-- {
@@ -3475,6 +3501,10 @@ func (m *ProcessActivityNode) ResetVT() {
 		mm.Reset()
 	}
 	f10 := m.CapabilityNodes[:0]
+	for _, mm := range m.BlockedSyscallNodes {
+		mm.Reset()
+	}
+	f11 := m.BlockedSyscallNodes[:0]
 	m.Reset()
 	m.Children = f0
 	m.Files = f1
@@ -3487,6 +3517,7 @@ func (m *ProcessActivityNode) ResetVT() {
 	m.SyscallNodes = f8
 	m.NetworkDevices = f9
 	m.CapabilityNodes = f10
+	m.BlockedSyscallNodes = f11
 }
 func (m *ProcessActivityNode) ReturnToVTPool() {
 	if m != nil {
@@ -4149,6 +4180,12 @@ func (m *ProcessActivityNode) SizeVT() (n int) {
 			n += 1 + l + sov(uint64(l))
 		}
 	}
+	if len(m.BlockedSyscallNodes) > 0 {
+		for _, e := range m.BlockedSyscallNodes {
+			l = e.SizeVT()
+			n += 2 + l + sov(uint64(l))
+		}
+	}
 	n += len(m.unknownFields)
 	return n
 }
@@ -4201,6 +4238,12 @@ func (m *UnattributedActivity) SizeVT() (n int) {
 	}
 	if len(m.CapabilityNodes) > 0 {
 		for _, e := range m.CapabilityNodes {
+			l = e.SizeVT()
+			n += 1 + l + sov(uint64(l))
+		}
+	}
+	if len(m.BlockedSyscallNodes) > 0 {
+		for _, e := range m.BlockedSyscallNodes {
 			l = e.SizeVT()
 			n += 1 + l + sov(uint64(l))
 		}
@@ -9059,6 +9102,47 @@ func (m *ProcessActivityNode) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			iNdEx = postIndex
+		case 16:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field BlockedSyscallNodes", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if len(m.BlockedSyscallNodes) == cap(m.BlockedSyscallNodes) {
+				m.BlockedSyscallNodes = append(m.BlockedSyscallNodes, &SyscallNode{})
+			} else {
+				m.BlockedSyscallNodes = m.BlockedSyscallNodes[:len(m.BlockedSyscallNodes)+1]
+				if m.BlockedSyscallNodes[len(m.BlockedSyscallNodes)-1] == nil {
+					m.BlockedSyscallNodes[len(m.BlockedSyscallNodes)-1] = &SyscallNode{}
+				}
+			}
+			if err := m.BlockedSyscallNodes[len(m.BlockedSyscallNodes)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
 		default:
 			iNdEx = preIndex
 			skippy, err := skip(dAtA[iNdEx:])
@@ -9381,6 +9465,40 @@ func (m *UnattributedActivity) UnmarshalVT(dAtA []byte) error {
 			}
 			m.CapabilityNodes = append(m.CapabilityNodes, &CapabilityNode{})
 			if err := m.CapabilityNodes[len(m.CapabilityNodes)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		case 9:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field BlockedSyscallNodes", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.BlockedSyscallNodes = append(m.BlockedSyscallNodes, &SyscallNode{})
+			if err := m.BlockedSyscallNodes[len(m.BlockedSyscallNodes)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
 			iNdEx = postIndex
