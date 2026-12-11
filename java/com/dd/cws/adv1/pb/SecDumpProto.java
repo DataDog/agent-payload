@@ -609,6 +609,38 @@ public final class SecDumpProto {
      * @return The capabilitiesMonitoring.
      */
     boolean getCapabilitiesMonitoring();
+
+    /**
+     * <pre>
+     * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+     * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+     * </pre>
+     *
+     * <code>repeated uint32 syscalls = 11;</code>
+     * @return A list containing the syscalls.
+     */
+    java.util.List<java.lang.Integer> getSyscallsList();
+    /**
+     * <pre>
+     * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+     * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+     * </pre>
+     *
+     * <code>repeated uint32 syscalls = 11;</code>
+     * @return The count of syscalls.
+     */
+    int getSyscallsCount();
+    /**
+     * <pre>
+     * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+     * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+     * </pre>
+     *
+     * <code>repeated uint32 syscalls = 11;</code>
+     * @param index The index of the element to return.
+     * @return The syscalls at the given index.
+     */
+    int getSyscalls(int index);
   }
   /**
    * Protobuf type {@code datadog.cws.dumpsv1.SecDump}
@@ -630,6 +662,7 @@ public final class SecDumpProto {
       tree_ = java.util.Collections.emptyList();
       mounts_ = java.util.Collections.emptyList();
       securityContexts_ = java.util.Collections.emptyList();
+      syscalls_ = emptyIntList();
     }
 
     @java.lang.Override
@@ -996,6 +1029,50 @@ public final class SecDumpProto {
       return capabilitiesMonitoring_;
     }
 
+    public static final int SYSCALLS_FIELD_NUMBER = 11;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.Internal.IntList syscalls_;
+    /**
+     * <pre>
+     * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+     * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+     * </pre>
+     *
+     * <code>repeated uint32 syscalls = 11;</code>
+     * @return A list containing the syscalls.
+     */
+    @java.lang.Override
+    public java.util.List<java.lang.Integer>
+        getSyscallsList() {
+      return syscalls_;
+    }
+    /**
+     * <pre>
+     * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+     * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+     * </pre>
+     *
+     * <code>repeated uint32 syscalls = 11;</code>
+     * @return The count of syscalls.
+     */
+    public int getSyscallsCount() {
+      return syscalls_.size();
+    }
+    /**
+     * <pre>
+     * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+     * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+     * </pre>
+     *
+     * <code>repeated uint32 syscalls = 11;</code>
+     * @param index The index of the element to return.
+     * @return The syscalls at the given index.
+     */
+    public int getSyscalls(int index) {
+      return syscalls_.getInt(index);
+    }
+    private int syscallsMemoizedSerializedSize = -1;
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -1010,6 +1087,7 @@ public final class SecDumpProto {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      getSerializedSize();
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(host_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, host_);
       }
@@ -1039,6 +1117,13 @@ public final class SecDumpProto {
       }
       if (capabilitiesMonitoring_ != false) {
         output.writeBool(10, capabilitiesMonitoring_);
+      }
+      if (getSyscallsList().size() > 0) {
+        output.writeUInt32NoTag(90);
+        output.writeUInt32NoTag(syscallsMemoizedSerializedSize);
+      }
+      for (int i = 0; i < syscalls_.size(); i++) {
+        output.writeUInt32NoTag(syscalls_.getInt(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -1090,6 +1175,20 @@ public final class SecDumpProto {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(10, capabilitiesMonitoring_);
       }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < syscalls_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeUInt32SizeNoTag(syscalls_.getInt(i));
+        }
+        size += dataSize;
+        if (!getSyscallsList().isEmpty()) {
+          size += 1;
+          size += com.google.protobuf.CodedOutputStream
+              .computeInt32SizeNoTag(dataSize);
+        }
+        syscallsMemoizedSerializedSize = dataSize;
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -1131,6 +1230,8 @@ public final class SecDumpProto {
       }
       if (getCapabilitiesMonitoring()
           != other.getCapabilitiesMonitoring()) return false;
+      if (!getSyscallsList()
+          .equals(other.getSyscallsList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -1175,6 +1276,10 @@ public final class SecDumpProto {
       hash = (37 * hash) + CAPABILITIES_MONITORING_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getCapabilitiesMonitoring());
+      if (getSyscallsCount() > 0) {
+        hash = (37 * hash) + SYSCALLS_FIELD_NUMBER;
+        hash = (53 * hash) + getSyscallsList().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -1341,6 +1446,7 @@ public final class SecDumpProto {
           unattributedActivityBuilder_ = null;
         }
         capabilitiesMonitoring_ = false;
+        syscalls_ = emptyIntList();
         return this;
       }
 
@@ -1406,6 +1512,11 @@ public final class SecDumpProto {
         } else {
           result.securityContexts_ = securityContextsBuilder_.build();
         }
+        if (((bitField0_ & 0x00000400) != 0)) {
+          syscalls_.makeImmutable();
+          bitField0_ = (bitField0_ & ~0x00000400);
+        }
+        result.syscalls_ = syscalls_;
       }
 
       private void buildPartial0(com.dd.cws.adv1.pb.SecDumpProto.SecDump result) {
@@ -1590,6 +1701,16 @@ public final class SecDumpProto {
         if (other.getCapabilitiesMonitoring() != false) {
           setCapabilitiesMonitoring(other.getCapabilitiesMonitoring());
         }
+        if (!other.syscalls_.isEmpty()) {
+          if (syscalls_.isEmpty()) {
+            syscalls_ = other.syscalls_;
+            bitField0_ = (bitField0_ & ~0x00000400);
+          } else {
+            ensureSyscallsIsMutable();
+            syscalls_.addAll(other.syscalls_);
+          }
+          onChanged();
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -1695,6 +1816,22 @@ public final class SecDumpProto {
                 bitField0_ |= 0x00000200;
                 break;
               } // case 80
+              case 88: {
+                int v = input.readUInt32();
+                ensureSyscallsIsMutable();
+                syscalls_.addInt(v);
+                break;
+              } // case 88
+              case 90: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSyscallsIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  syscalls_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 90
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -3018,6 +3155,122 @@ public final class SecDumpProto {
       public Builder clearCapabilitiesMonitoring() {
         bitField0_ = (bitField0_ & ~0x00000200);
         capabilitiesMonitoring_ = false;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.Internal.IntList syscalls_ = emptyIntList();
+      private void ensureSyscallsIsMutable() {
+        if (!((bitField0_ & 0x00000400) != 0)) {
+          syscalls_ = mutableCopy(syscalls_);
+          bitField0_ |= 0x00000400;
+        }
+      }
+      /**
+       * <pre>
+       * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+       * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+       * </pre>
+       *
+       * <code>repeated uint32 syscalls = 11;</code>
+       * @return A list containing the syscalls.
+       */
+      public java.util.List<java.lang.Integer>
+          getSyscallsList() {
+        return ((bitField0_ & 0x00000400) != 0) ?
+                 java.util.Collections.unmodifiableList(syscalls_) : syscalls_;
+      }
+      /**
+       * <pre>
+       * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+       * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+       * </pre>
+       *
+       * <code>repeated uint32 syscalls = 11;</code>
+       * @return The count of syscalls.
+       */
+      public int getSyscallsCount() {
+        return syscalls_.size();
+      }
+      /**
+       * <pre>
+       * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+       * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+       * </pre>
+       *
+       * <code>repeated uint32 syscalls = 11;</code>
+       * @param index The index of the element to return.
+       * @return The syscalls at the given index.
+       */
+      public int getSyscalls(int index) {
+        return syscalls_.getInt(index);
+      }
+      /**
+       * <pre>
+       * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+       * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+       * </pre>
+       *
+       * <code>repeated uint32 syscalls = 11;</code>
+       * @param index The index to set the value at.
+       * @param value The syscalls to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSyscalls(
+          int index, int value) {
+        
+        ensureSyscallsIsMutable();
+        syscalls_.setInt(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+       * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+       * </pre>
+       *
+       * <code>repeated uint32 syscalls = 11;</code>
+       * @param value The syscalls to add.
+       * @return This builder for chaining.
+       */
+      public Builder addSyscalls(int value) {
+        
+        ensureSyscallsIsMutable();
+        syscalls_.addInt(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+       * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+       * </pre>
+       *
+       * <code>repeated uint32 syscalls = 11;</code>
+       * @param values The syscalls to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllSyscalls(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureSyscallsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, syscalls_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+       * numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+       * </pre>
+       *
+       * <code>repeated uint32 syscalls = 11;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSyscalls() {
+        syscalls_ = emptyIntList();
+        bitField0_ = (bitField0_ & ~0x00000400);
         onChanged();
         return this;
       }
@@ -14626,6 +14879,17 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
      * @return The lastSeen.
      */
     long getLastSeen();
+
+    /**
+     * <pre>
+     * last time, in unix nanoseconds, an anomaly detection event was sent for this activity and this image tag. 0 if
+     * none was sent.
+     * </pre>
+     *
+     * <code>uint64 last_anomaly_sent = 3;</code>
+     * @return The lastAnomalySent.
+     */
+    long getLastAnomalySent();
   }
   /**
    * Protobuf type {@code datadog.cws.dumpsv1.ImageTagTimes}
@@ -14689,6 +14953,22 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
       return lastSeen_;
     }
 
+    public static final int LAST_ANOMALY_SENT_FIELD_NUMBER = 3;
+    private long lastAnomalySent_ = 0L;
+    /**
+     * <pre>
+     * last time, in unix nanoseconds, an anomaly detection event was sent for this activity and this image tag. 0 if
+     * none was sent.
+     * </pre>
+     *
+     * <code>uint64 last_anomaly_sent = 3;</code>
+     * @return The lastAnomalySent.
+     */
+    @java.lang.Override
+    public long getLastAnomalySent() {
+      return lastAnomalySent_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -14709,6 +14989,9 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
       if (lastSeen_ != 0L) {
         output.writeUInt64(2, lastSeen_);
       }
+      if (lastAnomalySent_ != 0L) {
+        output.writeUInt64(3, lastAnomalySent_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -14725,6 +15008,10 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
       if (lastSeen_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(2, lastSeen_);
+      }
+      if (lastAnomalySent_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(3, lastAnomalySent_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -14745,6 +15032,8 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
           != other.getFirstSeen()) return false;
       if (getLastSeen()
           != other.getLastSeen()) return false;
+      if (getLastAnomalySent()
+          != other.getLastAnomalySent()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -14762,6 +15051,9 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
       hash = (37 * hash) + LAST_SEEN_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getLastSeen());
+      hash = (37 * hash) + LAST_ANOMALY_SENT_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getLastAnomalySent());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -14893,6 +15185,7 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
         bitField0_ = 0;
         firstSeen_ = 0L;
         lastSeen_ = 0L;
+        lastAnomalySent_ = 0L;
         return this;
       }
 
@@ -14931,6 +15224,9 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
           result.lastSeen_ = lastSeen_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.lastAnomalySent_ = lastAnomalySent_;
         }
       }
 
@@ -14984,6 +15280,9 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
         if (other.getLastSeen() != 0L) {
           setLastSeen(other.getLastSeen());
         }
+        if (other.getLastAnomalySent() != 0L) {
+          setLastAnomalySent(other.getLastAnomalySent());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -15020,6 +15319,11 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 16
+              case 24: {
+                lastAnomalySent_ = input.readUInt64();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -15097,6 +15401,53 @@ com.dd.cws.adv1.pb.SecDumpProto.event_type_state defaultValue) {
       public Builder clearLastSeen() {
         bitField0_ = (bitField0_ & ~0x00000002);
         lastSeen_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lastAnomalySent_ ;
+      /**
+       * <pre>
+       * last time, in unix nanoseconds, an anomaly detection event was sent for this activity and this image tag. 0 if
+       * none was sent.
+       * </pre>
+       *
+       * <code>uint64 last_anomaly_sent = 3;</code>
+       * @return The lastAnomalySent.
+       */
+      @java.lang.Override
+      public long getLastAnomalySent() {
+        return lastAnomalySent_;
+      }
+      /**
+       * <pre>
+       * last time, in unix nanoseconds, an anomaly detection event was sent for this activity and this image tag. 0 if
+       * none was sent.
+       * </pre>
+       *
+       * <code>uint64 last_anomaly_sent = 3;</code>
+       * @param value The lastAnomalySent to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLastAnomalySent(long value) {
+        
+        lastAnomalySent_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * last time, in unix nanoseconds, an anomaly detection event was sent for this activity and this image tag. 0 if
+       * none was sent.
+       * </pre>
+       *
+       * <code>uint64 last_anomaly_sent = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLastAnomalySent() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lastAnomalySent_ = 0L;
         onChanged();
         return this;
       }
@@ -15204,7 +15555,8 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue);
 
     /**
      * <pre>
-     * last time, in unix nanoseconds, an anomaly detection event was sent for this activity. 0 if none was sent.
+     * last time, in unix nanoseconds, an anomaly detection event was sent for this activity, for any image tag. 0 if
+     * none was sent. The value of each image tag is in seen.
      * </pre>
      *
      * <code>uint64 last_anomaly_sent = 2;</code>
@@ -15347,7 +15699,8 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue) {
     private long lastAnomalySent_ = 0L;
     /**
      * <pre>
-     * last time, in unix nanoseconds, an anomaly detection event was sent for this activity. 0 if none was sent.
+     * last time, in unix nanoseconds, an anomaly detection event was sent for this activity, for any image tag. 0 if
+     * none was sent. The value of each image tag is in seen.
      * </pre>
      *
      * <code>uint64 last_anomaly_sent = 2;</code>
@@ -15873,7 +16226,8 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue) {
       private long lastAnomalySent_ ;
       /**
        * <pre>
-       * last time, in unix nanoseconds, an anomaly detection event was sent for this activity. 0 if none was sent.
+       * last time, in unix nanoseconds, an anomaly detection event was sent for this activity, for any image tag. 0 if
+       * none was sent. The value of each image tag is in seen.
        * </pre>
        *
        * <code>uint64 last_anomaly_sent = 2;</code>
@@ -15885,7 +16239,8 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue) {
       }
       /**
        * <pre>
-       * last time, in unix nanoseconds, an anomaly detection event was sent for this activity. 0 if none was sent.
+       * last time, in unix nanoseconds, an anomaly detection event was sent for this activity, for any image tag. 0 if
+       * none was sent. The value of each image tag is in seen.
        * </pre>
        *
        * <code>uint64 last_anomaly_sent = 2;</code>
@@ -15901,7 +16256,8 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue) {
       }
       /**
        * <pre>
-       * last time, in unix nanoseconds, an anomaly detection event was sent for this activity. 0 if none was sent.
+       * last time, in unix nanoseconds, an anomaly detection event was sent for this activity, for any image tag. 0 if
+       * none was sent. The value of each image tag is in seen.
        * </pre>
        *
        * <code>uint64 last_anomaly_sent = 2;</code>
@@ -15984,7 +16340,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue) {
     /**
      * <code>uint32 status = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.status is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=139
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=146
      * @return The status.
      */
     @java.lang.Deprecated int getStatus();
@@ -15992,14 +16348,14 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue) {
     /**
      * <code>string version = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.version is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=140
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=147
      * @return The version.
      */
     @java.lang.Deprecated java.lang.String getVersion();
     /**
      * <code>string version = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.version is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=140
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=147
      * @return The bytes for version.
      */
     @java.lang.Deprecated com.google.protobuf.ByteString
@@ -16023,7 +16379,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue) {
     /**
      * <code>repeated string tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=149
      * @return A list containing the tags.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -16031,14 +16387,14 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue) {
     /**
      * <code>repeated string tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=149
      * @return The count of tags.
      */
     @java.lang.Deprecated int getTagsCount();
     /**
      * <code>repeated string tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=149
      * @param index The index of the element to return.
      * @return The tags at the given index.
      */
@@ -16046,7 +16402,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue) {
     /**
      * <code>repeated string tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=149
      * @param index The index of the value to return.
      * @return The bytes of the tags at the given index.
      */
@@ -16056,21 +16412,21 @@ com.dd.cws.adv1.pb.SecDumpProto.ImageTagTimes defaultValue) {
     /**
      * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=150
      * @return A list containing the syscalls.
      */
     @java.lang.Deprecated java.util.List<java.lang.Integer> getSyscallsList();
     /**
      * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=150
      * @return The count of syscalls.
      */
     @java.lang.Deprecated int getSyscallsCount();
     /**
      * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=150
      * @param index The index of the element to return.
      * @return The syscalls at the given index.
      */
@@ -16281,7 +16637,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue);
     /**
      * <code>uint32 status = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.status is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=139
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=146
      * @return The status.
      */
     @java.lang.Override
@@ -16295,7 +16651,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue);
     /**
      * <code>string version = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.version is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=140
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=147
      * @return The version.
      */
     @java.lang.Override
@@ -16314,7 +16670,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue);
     /**
      * <code>string version = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.version is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=140
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=147
      * @return The bytes for version.
      */
     @java.lang.Override
@@ -16364,7 +16720,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue);
     /**
      * <code>repeated string tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=149
      * @return A list containing the tags.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -16374,7 +16730,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue);
     /**
      * <code>repeated string tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=149
      * @return The count of tags.
      */
     @java.lang.Deprecated public int getTagsCount() {
@@ -16383,7 +16739,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue);
     /**
      * <code>repeated string tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=149
      * @param index The index of the element to return.
      * @return The tags at the given index.
      */
@@ -16393,7 +16749,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue);
     /**
      * <code>repeated string tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=149
      * @param index The index of the value to return.
      * @return The bytes of the tags at the given index.
      */
@@ -16408,7 +16764,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue);
     /**
      * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=150
      * @return A list containing the syscalls.
      */
     @java.lang.Override
@@ -16419,7 +16775,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue);
     /**
      * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=150
      * @return The count of syscalls.
      */
     @java.lang.Deprecated public int getSyscallsCount() {
@@ -16428,7 +16784,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue);
     /**
      * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=150
      * @param index The index of the element to return.
      * @return The syscalls at the given index.
      */
@@ -17554,7 +17910,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint32 status = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.status is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=139
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=146
        * @return The status.
        */
       @java.lang.Override
@@ -17564,7 +17920,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint32 status = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.status is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=139
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=146
        * @param value The status to set.
        * @return This builder for chaining.
        */
@@ -17578,7 +17934,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint32 status = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.status is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=139
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=146
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearStatus() {
@@ -17592,7 +17948,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>string version = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.version is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=140
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=147
        * @return The version.
        */
       @java.lang.Deprecated public java.lang.String getVersion() {
@@ -17610,7 +17966,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>string version = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.version is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=140
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=147
        * @return The bytes for version.
        */
       @java.lang.Deprecated public com.google.protobuf.ByteString
@@ -17629,7 +17985,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>string version = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.version is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=140
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=147
        * @param value The version to set.
        * @return This builder for chaining.
        */
@@ -17644,7 +18000,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>string version = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.version is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=140
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=147
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearVersion() {
@@ -17656,7 +18012,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>string version = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.version is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=140
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=147
        * @param value The bytes for version to set.
        * @return This builder for chaining.
        */
@@ -17799,7 +18155,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=149
        * @return A list containing the tags.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -17809,7 +18165,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=149
        * @return The count of tags.
        */
       @java.lang.Deprecated public int getTagsCount() {
@@ -17818,7 +18174,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=149
        * @param index The index of the element to return.
        * @return The tags at the given index.
        */
@@ -17828,7 +18184,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=149
        * @param index The index of the value to return.
        * @return The bytes of the tags at the given index.
        */
@@ -17839,7 +18195,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=149
        * @param index The index to set the value at.
        * @param value The tags to set.
        * @return This builder for chaining.
@@ -17855,7 +18211,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=149
        * @param value The tags to add.
        * @return This builder for chaining.
        */
@@ -17870,7 +18226,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=149
        * @param values The tags to add.
        * @return This builder for chaining.
        */
@@ -17885,7 +18241,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=149
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearTags() {
@@ -17897,7 +18253,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=142
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=149
        * @param value The bytes of the tags to add.
        * @return This builder for chaining.
        */
@@ -17921,7 +18277,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=150
        * @return A list containing the syscalls.
        */
       @java.lang.Deprecated public java.util.List<java.lang.Integer>
@@ -17932,7 +18288,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=150
        * @return The count of syscalls.
        */
       @java.lang.Deprecated public int getSyscallsCount() {
@@ -17941,7 +18297,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=150
        * @param index The index of the element to return.
        * @return The syscalls at the given index.
        */
@@ -17951,7 +18307,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=150
        * @param index The index to set the value at.
        * @param value The syscalls to set.
        * @return This builder for chaining.
@@ -17967,7 +18323,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=150
        * @param value The syscalls to add.
        * @return This builder for chaining.
        */
@@ -17981,7 +18337,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=150
        * @param values The syscalls to add.
        * @return This builder for chaining.
        */
@@ -17996,7 +18352,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 5 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SecurityProfile.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=143
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=150
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSyscalls() {
@@ -20531,21 +20887,21 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=181
      * @return A list containing the syscalls.
      */
     @java.lang.Deprecated java.util.List<java.lang.Integer> getSyscallsList();
     /**
      * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=181
      * @return The count of syscalls.
      */
     @java.lang.Deprecated int getSyscallsCount();
     /**
      * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=181
      * @param index The index of the element to return.
      * @return The syscalls at the given index.
      */
@@ -20554,7 +20910,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=182
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -20562,14 +20918,14 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=182
      * @return The count of imageTags.
      */
     @java.lang.Deprecated int getImageTagsCount();
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=182
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -20577,7 +20933,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=182
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -21002,7 +21358,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=181
      * @return A list containing the syscalls.
      */
     @java.lang.Override
@@ -21013,7 +21369,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=181
      * @return The count of syscalls.
      */
     @java.lang.Deprecated public int getSyscallsCount() {
@@ -21022,7 +21378,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=181
      * @param index The index of the element to return.
      * @return The syscalls at the given index.
      */
@@ -21037,7 +21393,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=182
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -21047,7 +21403,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=182
      * @return The count of imageTags.
      */
     @java.lang.Deprecated public int getImageTagsCount() {
@@ -21056,7 +21412,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=182
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -21066,7 +21422,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=182
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -23757,7 +24113,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=181
        * @return A list containing the syscalls.
        */
       @java.lang.Deprecated public java.util.List<java.lang.Integer>
@@ -23768,7 +24124,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=181
        * @return The count of syscalls.
        */
       @java.lang.Deprecated public int getSyscallsCount() {
@@ -23777,7 +24133,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=181
        * @param index The index of the element to return.
        * @return The syscalls at the given index.
        */
@@ -23787,7 +24143,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=181
        * @param index The index to set the value at.
        * @param value The syscalls to set.
        * @return This builder for chaining.
@@ -23803,7 +24159,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=181
        * @param value The syscalls to add.
        * @return This builder for chaining.
        */
@@ -23817,7 +24173,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=181
        * @param values The syscalls to add.
        * @return This builder for chaining.
        */
@@ -23832,7 +24188,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated uint32 syscalls = 7 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.syscalls is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=174
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=181
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSyscalls() {
@@ -23852,7 +24208,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=182
        * @return A list containing the imageTags.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -23862,7 +24218,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=182
        * @return The count of imageTags.
        */
       @java.lang.Deprecated public int getImageTagsCount() {
@@ -23871,7 +24227,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=182
        * @param index The index of the element to return.
        * @return The imageTags at the given index.
        */
@@ -23881,7 +24237,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=182
        * @param index The index of the value to return.
        * @return The bytes of the imageTags at the given index.
        */
@@ -23892,7 +24248,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=182
        * @param index The index to set the value at.
        * @param value The imageTags to set.
        * @return This builder for chaining.
@@ -23908,7 +24264,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=182
        * @param value The imageTags to add.
        * @return This builder for chaining.
        */
@@ -23923,7 +24279,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=182
        * @param values The imageTags to add.
        * @return This builder for chaining.
        */
@@ -23938,7 +24294,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=182
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearImageTags() {
@@ -23950,7 +24306,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=175
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=182
        * @param value The bytes of the imageTags to add.
        * @return This builder for chaining.
        */
@@ -28366,7 +28722,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>uint32 cookie = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessInfo.cookie is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=201
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=208
      * @return The cookie.
      */
     @java.lang.Deprecated int getCookie();
@@ -28407,7 +28763,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>uint64 span_id = 8 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessInfo.span_id is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=208
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=215
      * @return The spanId.
      */
     @java.lang.Deprecated long getSpanId();
@@ -28415,7 +28771,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>uint64 trace_id = 9 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessInfo.trace_id is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=209
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=216
      * @return The traceId.
      */
     @java.lang.Deprecated long getTraceId();
@@ -28647,7 +29003,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>uint32 cookie = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessInfo.cookie is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=201
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=208
      * @return The cookie.
      */
     @java.lang.Override
@@ -28736,7 +29092,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>uint64 span_id = 8 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessInfo.span_id is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=208
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=215
      * @return The spanId.
      */
     @java.lang.Override
@@ -28749,7 +29105,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>uint64 trace_id = 9 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.ProcessInfo.trace_id is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=209
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=216
      * @return The traceId.
      */
     @java.lang.Override
@@ -30033,7 +30389,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint32 cookie = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessInfo.cookie is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=201
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=208
        * @return The cookie.
        */
       @java.lang.Override
@@ -30043,7 +30399,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint32 cookie = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessInfo.cookie is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=201
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=208
        * @param value The cookie to set.
        * @return This builder for chaining.
        */
@@ -30057,7 +30413,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint32 cookie = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessInfo.cookie is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=201
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=208
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearCookie() {
@@ -30294,7 +30650,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint64 span_id = 8 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessInfo.span_id is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=208
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=215
        * @return The spanId.
        */
       @java.lang.Override
@@ -30304,7 +30660,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint64 span_id = 8 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessInfo.span_id is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=208
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=215
        * @param value The spanId to set.
        * @return This builder for chaining.
        */
@@ -30318,7 +30674,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint64 span_id = 8 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessInfo.span_id is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=208
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=215
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSpanId() {
@@ -30332,7 +30688,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint64 trace_id = 9 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessInfo.trace_id is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=209
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=216
        * @return The traceId.
        */
       @java.lang.Override
@@ -30342,7 +30698,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint64 trace_id = 9 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessInfo.trace_id is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=209
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=216
        * @param value The traceId to set.
        * @return This builder for chaining.
        */
@@ -30356,7 +30712,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>uint64 trace_id = 9 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.ProcessInfo.trace_id is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=209
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=216
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearTraceId() {
@@ -31227,7 +31583,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=239
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -31235,14 +31591,14 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=239
      * @return The count of imageTags.
      */
     @java.lang.Deprecated int getImageTagsCount();
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=239
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -31250,7 +31606,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=239
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -31453,7 +31809,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=239
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -31463,7 +31819,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=239
      * @return The count of imageTags.
      */
     @java.lang.Deprecated public int getImageTagsCount() {
@@ -31472,7 +31828,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=239
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -31482,7 +31838,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 10 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=239
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -32621,7 +32977,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=239
        * @return A list containing the imageTags.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -32631,7 +32987,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=239
        * @return The count of imageTags.
        */
       @java.lang.Deprecated public int getImageTagsCount() {
@@ -32640,7 +32996,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=239
        * @param index The index of the element to return.
        * @return The imageTags at the given index.
        */
@@ -32650,7 +33006,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=239
        * @param index The index of the value to return.
        * @return The bytes of the imageTags at the given index.
        */
@@ -32661,7 +33017,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=239
        * @param index The index to set the value at.
        * @param value The imageTags to set.
        * @return This builder for chaining.
@@ -32677,7 +33033,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=239
        * @param value The imageTags to add.
        * @return This builder for chaining.
        */
@@ -32692,7 +33048,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=239
        * @param values The imageTags to add.
        * @return This builder for chaining.
        */
@@ -32707,7 +33063,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=239
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearImageTags() {
@@ -32719,7 +33075,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 10 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FileActivityNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=232
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=239
        * @param value The bytes of the imageTags to add.
        * @return This builder for chaining.
        */
@@ -34237,7 +34593,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 3 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=262
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -34245,14 +34601,14 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 3 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=262
      * @return The count of imageTags.
      */
     @java.lang.Deprecated int getImageTagsCount();
     /**
      * <code>repeated string image_tags = 3 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=262
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -34260,7 +34616,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 3 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=262
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -34396,7 +34752,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 3 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=262
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -34406,7 +34762,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 3 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=262
      * @return The count of imageTags.
      */
     @java.lang.Deprecated public int getImageTagsCount() {
@@ -34415,7 +34771,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 3 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=262
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -34425,7 +34781,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 3 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=262
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -35267,7 +35623,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 3 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=262
        * @return A list containing the imageTags.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -35277,7 +35633,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 3 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=262
        * @return The count of imageTags.
        */
       @java.lang.Deprecated public int getImageTagsCount() {
@@ -35286,7 +35642,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 3 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=262
        * @param index The index of the element to return.
        * @return The imageTags at the given index.
        */
@@ -35296,7 +35652,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 3 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=262
        * @param index The index of the value to return.
        * @return The bytes of the imageTags at the given index.
        */
@@ -35307,7 +35663,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 3 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=262
        * @param index The index to set the value at.
        * @param value The imageTags to set.
        * @return This builder for chaining.
@@ -35323,7 +35679,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 3 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=262
        * @param value The imageTags to add.
        * @return This builder for chaining.
        */
@@ -35338,7 +35694,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 3 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=262
        * @param values The imageTags to add.
        * @return This builder for chaining.
        */
@@ -35353,7 +35709,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 3 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=262
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearImageTags() {
@@ -35365,7 +35721,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 3 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.DNSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=255
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=262
        * @param value The bytes of the imageTags to add.
        * @return This builder for chaining.
        */
@@ -35855,6 +36211,21 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
      * <code>.datadog.cws.dumpsv1.DNSResponseInfo response = 6;</code>
      */
     com.dd.cws.adv1.pb.SecDumpProto.DNSResponseInfoOrBuilder getResponseOrBuilder();
+
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+     * @return Whether the nodeBase field is set.
+     */
+    boolean hasNodeBase();
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+     * @return The nodeBase.
+     */
+    com.dd.cws.adv1.pb.SecDumpProto.NodeBase getNodeBase();
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+     */
+    com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder getNodeBaseOrBuilder();
   }
   /**
    * Protobuf type {@code datadog.cws.dumpsv1.DNSInfo}
@@ -36006,6 +36377,32 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       return response_ == null ? com.dd.cws.adv1.pb.SecDumpProto.DNSResponseInfo.getDefaultInstance() : response_;
     }
 
+    public static final int NODE_BASE_FIELD_NUMBER = 7;
+    private com.dd.cws.adv1.pb.SecDumpProto.NodeBase nodeBase_;
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+     * @return Whether the nodeBase field is set.
+     */
+    @java.lang.Override
+    public boolean hasNodeBase() {
+      return nodeBase_ != null;
+    }
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+     * @return The nodeBase.
+     */
+    @java.lang.Override
+    public com.dd.cws.adv1.pb.SecDumpProto.NodeBase getNodeBase() {
+      return nodeBase_ == null ? com.dd.cws.adv1.pb.SecDumpProto.NodeBase.getDefaultInstance() : nodeBase_;
+    }
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+     */
+    @java.lang.Override
+    public com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder getNodeBaseOrBuilder() {
+      return nodeBase_ == null ? com.dd.cws.adv1.pb.SecDumpProto.NodeBase.getDefaultInstance() : nodeBase_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -36037,6 +36434,9 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       }
       if (response_ != null) {
         output.writeMessage(6, getResponse());
+      }
+      if (nodeBase_ != null) {
+        output.writeMessage(7, getNodeBase());
       }
       getUnknownFields().writeTo(output);
     }
@@ -36070,6 +36470,10 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(6, getResponse());
       }
+      if (nodeBase_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, getNodeBase());
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -36100,6 +36504,11 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
         if (!getResponse()
             .equals(other.getResponse())) return false;
       }
+      if (hasNodeBase() != other.hasNodeBase()) return false;
+      if (hasNodeBase()) {
+        if (!getNodeBase()
+            .equals(other.getNodeBase())) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -36124,6 +36533,10 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       if (hasResponse()) {
         hash = (37 * hash) + RESPONSE_FIELD_NUMBER;
         hash = (53 * hash) + getResponse().hashCode();
+      }
+      if (hasNodeBase()) {
+        hash = (37 * hash) + NODE_BASE_FIELD_NUMBER;
+        hash = (53 * hash) + getNodeBase().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -36264,6 +36677,11 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
           responseBuilder_.dispose();
           responseBuilder_ = null;
         }
+        nodeBase_ = null;
+        if (nodeBaseBuilder_ != null) {
+          nodeBaseBuilder_.dispose();
+          nodeBaseBuilder_ = null;
+        }
         return this;
       }
 
@@ -36316,6 +36734,11 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
           result.response_ = responseBuilder_ == null
               ? response_
               : responseBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.nodeBase_ = nodeBaseBuilder_ == null
+              ? nodeBase_
+              : nodeBaseBuilder_.build();
         }
       }
 
@@ -36383,6 +36806,9 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
         if (other.hasResponse()) {
           mergeResponse(other.getResponse());
         }
+        if (other.hasNodeBase()) {
+          mergeNodeBase(other.getNodeBase());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -36441,6 +36867,13 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
                 bitField0_ |= 0x00000020;
                 break;
               } // case 50
+              case 58: {
+                input.readMessage(
+                    getNodeBaseFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 58
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -36775,6 +37208,125 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
           response_ = null;
         }
         return responseBuilder_;
+      }
+
+      private com.dd.cws.adv1.pb.SecDumpProto.NodeBase nodeBase_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.dd.cws.adv1.pb.SecDumpProto.NodeBase, com.dd.cws.adv1.pb.SecDumpProto.NodeBase.Builder, com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder> nodeBaseBuilder_;
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+       * @return Whether the nodeBase field is set.
+       */
+      public boolean hasNodeBase() {
+        return ((bitField0_ & 0x00000040) != 0);
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+       * @return The nodeBase.
+       */
+      public com.dd.cws.adv1.pb.SecDumpProto.NodeBase getNodeBase() {
+        if (nodeBaseBuilder_ == null) {
+          return nodeBase_ == null ? com.dd.cws.adv1.pb.SecDumpProto.NodeBase.getDefaultInstance() : nodeBase_;
+        } else {
+          return nodeBaseBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+       */
+      public Builder setNodeBase(com.dd.cws.adv1.pb.SecDumpProto.NodeBase value) {
+        if (nodeBaseBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          nodeBase_ = value;
+        } else {
+          nodeBaseBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+       */
+      public Builder setNodeBase(
+          com.dd.cws.adv1.pb.SecDumpProto.NodeBase.Builder builderForValue) {
+        if (nodeBaseBuilder_ == null) {
+          nodeBase_ = builderForValue.build();
+        } else {
+          nodeBaseBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+       */
+      public Builder mergeNodeBase(com.dd.cws.adv1.pb.SecDumpProto.NodeBase value) {
+        if (nodeBaseBuilder_ == null) {
+          if (((bitField0_ & 0x00000040) != 0) &&
+            nodeBase_ != null &&
+            nodeBase_ != com.dd.cws.adv1.pb.SecDumpProto.NodeBase.getDefaultInstance()) {
+            getNodeBaseBuilder().mergeFrom(value);
+          } else {
+            nodeBase_ = value;
+          }
+        } else {
+          nodeBaseBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+       */
+      public Builder clearNodeBase() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        nodeBase_ = null;
+        if (nodeBaseBuilder_ != null) {
+          nodeBaseBuilder_.dispose();
+          nodeBaseBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+       */
+      public com.dd.cws.adv1.pb.SecDumpProto.NodeBase.Builder getNodeBaseBuilder() {
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return getNodeBaseFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+       */
+      public com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder getNodeBaseOrBuilder() {
+        if (nodeBaseBuilder_ != null) {
+          return nodeBaseBuilder_.getMessageOrBuilder();
+        } else {
+          return nodeBase_ == null ?
+              com.dd.cws.adv1.pb.SecDumpProto.NodeBase.getDefaultInstance() : nodeBase_;
+        }
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 7;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.dd.cws.adv1.pb.SecDumpProto.NodeBase, com.dd.cws.adv1.pb.SecDumpProto.NodeBase.Builder, com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder> 
+          getNodeBaseFieldBuilder() {
+        if (nodeBaseBuilder_ == null) {
+          nodeBaseBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.dd.cws.adv1.pb.SecDumpProto.NodeBase, com.dd.cws.adv1.pb.SecDumpProto.NodeBase.Builder, com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder>(
+                  getNodeBase(),
+                  getParentForChildren(),
+                  isClean());
+          nodeBase_ = null;
+        }
+        return nodeBaseBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -37682,7 +38234,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=288
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -37690,14 +38242,14 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=288
      * @return The count of imageTags.
      */
     @java.lang.Deprecated int getImageTagsCount();
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=288
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -37705,7 +38257,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=288
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -37780,7 +38332,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=288
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -37790,7 +38342,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=288
      * @return The count of imageTags.
      */
     @java.lang.Deprecated public int getImageTagsCount() {
@@ -37799,7 +38351,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=288
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -37809,7 +38361,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=288
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -38268,7 +38820,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=288
        * @return A list containing the imageTags.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -38278,7 +38830,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=288
        * @return The count of imageTags.
        */
       @java.lang.Deprecated public int getImageTagsCount() {
@@ -38287,7 +38839,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=288
        * @param index The index of the element to return.
        * @return The imageTags at the given index.
        */
@@ -38297,7 +38849,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=288
        * @param index The index of the value to return.
        * @return The bytes of the imageTags at the given index.
        */
@@ -38308,7 +38860,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=288
        * @param index The index to set the value at.
        * @param value The imageTags to set.
        * @return This builder for chaining.
@@ -38324,7 +38876,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=288
        * @param value The imageTags to add.
        * @return This builder for chaining.
        */
@@ -38339,7 +38891,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=288
        * @param values The imageTags to add.
        * @return This builder for chaining.
        */
@@ -38354,7 +38906,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=288
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearImageTags() {
@@ -38366,7 +38918,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.SyscallNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=280
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=288
        * @param value The bytes of the imageTags to add.
        * @return This builder for chaining.
        */
@@ -39520,7 +40072,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=305
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -39528,14 +40080,14 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=305
      * @return The count of imageTags.
      */
     @java.lang.Deprecated int getImageTagsCount();
     /**
      * <code>repeated string image_tags = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=305
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -39543,7 +40095,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=305
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -39669,7 +40221,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=305
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -39679,7 +40231,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=305
      * @return The count of imageTags.
      */
     @java.lang.Deprecated public int getImageTagsCount() {
@@ -39688,7 +40240,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=305
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -39698,7 +40250,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 2 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=305
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -40493,7 +41045,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=305
        * @return A list containing the imageTags.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -40503,7 +41055,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=305
        * @return The count of imageTags.
        */
       @java.lang.Deprecated public int getImageTagsCount() {
@@ -40512,7 +41064,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=305
        * @param index The index of the element to return.
        * @return The imageTags at the given index.
        */
@@ -40522,7 +41074,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=305
        * @param index The index of the value to return.
        * @return The bytes of the imageTags at the given index.
        */
@@ -40533,7 +41085,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=305
        * @param index The index to set the value at.
        * @param value The imageTags to set.
        * @return This builder for chaining.
@@ -40549,7 +41101,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=305
        * @param value The imageTags to add.
        * @return This builder for chaining.
        */
@@ -40564,7 +41116,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=305
        * @param values The imageTags to add.
        * @return This builder for chaining.
        */
@@ -40579,7 +41131,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=305
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearImageTags() {
@@ -40591,7 +41143,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 2 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.IMDSNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=297
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=305
        * @param value The bytes of the imageTags to add.
        * @return This builder for chaining.
        */
@@ -49211,6 +49763,21 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
      */
     com.dd.cws.adv1.pb.SecDumpProto.ConnectNodeOrBuilder getConnectOrBuilder(
         int index);
+
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+     * @return Whether the nodeBase field is set.
+     */
+    boolean hasNodeBase();
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+     * @return The nodeBase.
+     */
+    com.dd.cws.adv1.pb.SecDumpProto.NodeBase getNodeBase();
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+     */
+    com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder getNodeBaseOrBuilder();
   }
   /**
    * Protobuf type {@code datadog.cws.dumpsv1.SocketNode}
@@ -49376,6 +49943,32 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       return connect_.get(index);
     }
 
+    public static final int NODE_BASE_FIELD_NUMBER = 4;
+    private com.dd.cws.adv1.pb.SecDumpProto.NodeBase nodeBase_;
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+     * @return Whether the nodeBase field is set.
+     */
+    @java.lang.Override
+    public boolean hasNodeBase() {
+      return nodeBase_ != null;
+    }
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+     * @return The nodeBase.
+     */
+    @java.lang.Override
+    public com.dd.cws.adv1.pb.SecDumpProto.NodeBase getNodeBase() {
+      return nodeBase_ == null ? com.dd.cws.adv1.pb.SecDumpProto.NodeBase.getDefaultInstance() : nodeBase_;
+    }
+    /**
+     * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+     */
+    @java.lang.Override
+    public com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder getNodeBaseOrBuilder() {
+      return nodeBase_ == null ? com.dd.cws.adv1.pb.SecDumpProto.NodeBase.getDefaultInstance() : nodeBase_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -49399,6 +49992,9 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       for (int i = 0; i < connect_.size(); i++) {
         output.writeMessage(3, connect_.get(i));
       }
+      if (nodeBase_ != null) {
+        output.writeMessage(4, getNodeBase());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -49418,6 +50014,10 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       for (int i = 0; i < connect_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, connect_.get(i));
+      }
+      if (nodeBase_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, getNodeBase());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -49440,6 +50040,11 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
           .equals(other.getBindList())) return false;
       if (!getConnectList()
           .equals(other.getConnectList())) return false;
+      if (hasNodeBase() != other.hasNodeBase()) return false;
+      if (hasNodeBase()) {
+        if (!getNodeBase()
+            .equals(other.getNodeBase())) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -49460,6 +50065,10 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       if (getConnectCount() > 0) {
         hash = (37 * hash) + CONNECT_FIELD_NUMBER;
         hash = (53 * hash) + getConnectList().hashCode();
+      }
+      if (hasNodeBase()) {
+        hash = (37 * hash) + NODE_BASE_FIELD_NUMBER;
+        hash = (53 * hash) + getNodeBase().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -49605,6 +50214,11 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
           connectBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000004);
+        nodeBase_ = null;
+        if (nodeBaseBuilder_ != null) {
+          nodeBaseBuilder_.dispose();
+          nodeBaseBuilder_ = null;
+        }
         return this;
       }
 
@@ -49662,6 +50276,11 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
         int from_bitField0_ = bitField0_;
         if (((from_bitField0_ & 0x00000001) != 0)) {
           result.family_ = family_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.nodeBase_ = nodeBaseBuilder_ == null
+              ? nodeBase_
+              : nodeBaseBuilder_.build();
         }
       }
 
@@ -49766,6 +50385,9 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
             }
           }
         }
+        if (other.hasNodeBase()) {
+          mergeNodeBase(other.getNodeBase());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -49823,6 +50445,13 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
                 }
                 break;
               } // case 26
+              case 34: {
+                input.readMessage(
+                    getNodeBaseFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -50391,6 +51020,125 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
         }
         return connectBuilder_;
       }
+
+      private com.dd.cws.adv1.pb.SecDumpProto.NodeBase nodeBase_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.dd.cws.adv1.pb.SecDumpProto.NodeBase, com.dd.cws.adv1.pb.SecDumpProto.NodeBase.Builder, com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder> nodeBaseBuilder_;
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+       * @return Whether the nodeBase field is set.
+       */
+      public boolean hasNodeBase() {
+        return ((bitField0_ & 0x00000008) != 0);
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+       * @return The nodeBase.
+       */
+      public com.dd.cws.adv1.pb.SecDumpProto.NodeBase getNodeBase() {
+        if (nodeBaseBuilder_ == null) {
+          return nodeBase_ == null ? com.dd.cws.adv1.pb.SecDumpProto.NodeBase.getDefaultInstance() : nodeBase_;
+        } else {
+          return nodeBaseBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+       */
+      public Builder setNodeBase(com.dd.cws.adv1.pb.SecDumpProto.NodeBase value) {
+        if (nodeBaseBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          nodeBase_ = value;
+        } else {
+          nodeBaseBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+       */
+      public Builder setNodeBase(
+          com.dd.cws.adv1.pb.SecDumpProto.NodeBase.Builder builderForValue) {
+        if (nodeBaseBuilder_ == null) {
+          nodeBase_ = builderForValue.build();
+        } else {
+          nodeBaseBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+       */
+      public Builder mergeNodeBase(com.dd.cws.adv1.pb.SecDumpProto.NodeBase value) {
+        if (nodeBaseBuilder_ == null) {
+          if (((bitField0_ & 0x00000008) != 0) &&
+            nodeBase_ != null &&
+            nodeBase_ != com.dd.cws.adv1.pb.SecDumpProto.NodeBase.getDefaultInstance()) {
+            getNodeBaseBuilder().mergeFrom(value);
+          } else {
+            nodeBase_ = value;
+          }
+        } else {
+          nodeBaseBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+       */
+      public Builder clearNodeBase() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        nodeBase_ = null;
+        if (nodeBaseBuilder_ != null) {
+          nodeBaseBuilder_.dispose();
+          nodeBaseBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+       */
+      public com.dd.cws.adv1.pb.SecDumpProto.NodeBase.Builder getNodeBaseBuilder() {
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return getNodeBaseFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+       */
+      public com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder getNodeBaseOrBuilder() {
+        if (nodeBaseBuilder_ != null) {
+          return nodeBaseBuilder_.getMessageOrBuilder();
+        } else {
+          return nodeBase_ == null ?
+              com.dd.cws.adv1.pb.SecDumpProto.NodeBase.getDefaultInstance() : nodeBase_;
+        }
+      }
+      /**
+       * <code>.datadog.cws.dumpsv1.NodeBase node_base = 4;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.dd.cws.adv1.pb.SecDumpProto.NodeBase, com.dd.cws.adv1.pb.SecDumpProto.NodeBase.Builder, com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder> 
+          getNodeBaseFieldBuilder() {
+        if (nodeBaseBuilder_ == null) {
+          nodeBaseBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.dd.cws.adv1.pb.SecDumpProto.NodeBase, com.dd.cws.adv1.pb.SecDumpProto.NodeBase.Builder, com.dd.cws.adv1.pb.SecDumpProto.NodeBaseOrBuilder>(
+                  getNodeBase(),
+                  getParentForChildren(),
+                  isClean());
+          nodeBase_ = null;
+        }
+        return nodeBaseBuilder_;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -50486,7 +51234,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=405
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -50494,14 +51242,14 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=405
      * @return The count of imageTags.
      */
     @java.lang.Deprecated int getImageTagsCount();
     /**
      * <code>repeated string image_tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=405
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -50509,7 +51257,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=405
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -50645,7 +51393,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=405
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -50655,7 +51403,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=405
      * @return The count of imageTags.
      */
     @java.lang.Deprecated public int getImageTagsCount() {
@@ -50664,7 +51412,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=405
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -50674,7 +51422,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 4 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=405
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -51538,7 +52286,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=405
        * @return A list containing the imageTags.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -51548,7 +52296,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=405
        * @return The count of imageTags.
        */
       @java.lang.Deprecated public int getImageTagsCount() {
@@ -51557,7 +52305,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=405
        * @param index The index of the element to return.
        * @return The imageTags at the given index.
        */
@@ -51567,7 +52315,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=405
        * @param index The index of the value to return.
        * @return The bytes of the imageTags at the given index.
        */
@@ -51578,7 +52326,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=405
        * @param index The index to set the value at.
        * @param value The imageTags to set.
        * @return This builder for chaining.
@@ -51594,7 +52342,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=405
        * @param value The imageTags to add.
        * @return This builder for chaining.
        */
@@ -51609,7 +52357,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=405
        * @param values The imageTags to add.
        * @return This builder for chaining.
        */
@@ -51624,7 +52372,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=405
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearImageTags() {
@@ -51636,7 +52384,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 4 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.BindNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=396
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=405
        * @param value The bytes of the imageTags to add.
        * @return This builder for chaining.
        */
@@ -54699,7 +55447,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=434
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -54707,14 +55455,14 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=434
      * @return The count of imageTags.
      */
     @java.lang.Deprecated int getImageTagsCount();
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=434
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -54722,7 +55470,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=434
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -54863,7 +55611,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=434
      * @return A list containing the imageTags.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -54873,7 +55621,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=434
      * @return The count of imageTags.
      */
     @java.lang.Deprecated public int getImageTagsCount() {
@@ -54882,7 +55630,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=434
      * @param index The index of the element to return.
      * @return The imageTags at the given index.
      */
@@ -54892,7 +55640,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
     /**
      * <code>repeated string image_tags = 1 [deprecated = true];</code>
      * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-     *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+     *     See proto/cws/dumpsv1/activity_dump.proto;l=434
      * @param index The index of the value to return.
      * @return The bytes of the imageTags at the given index.
      */
@@ -55633,7 +56381,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=434
        * @return A list containing the imageTags.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -55643,7 +56391,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=434
        * @return The count of imageTags.
        */
       @java.lang.Deprecated public int getImageTagsCount() {
@@ -55652,7 +56400,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=434
        * @param index The index of the element to return.
        * @return The imageTags at the given index.
        */
@@ -55662,7 +56410,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=434
        * @param index The index of the value to return.
        * @return The bytes of the imageTags at the given index.
        */
@@ -55673,7 +56421,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=434
        * @param index The index to set the value at.
        * @param value The imageTags to set.
        * @return This builder for chaining.
@@ -55689,7 +56437,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=434
        * @param value The imageTags to add.
        * @return This builder for chaining.
        */
@@ -55704,7 +56452,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=434
        * @param values The imageTags to add.
        * @return This builder for chaining.
        */
@@ -55719,7 +56467,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=434
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearImageTags() {
@@ -55731,7 +56479,7 @@ com.dd.cws.adv1.pb.SecDumpProto.ProfileContext defaultValue) {
       /**
        * <code>repeated string image_tags = 1 [deprecated = true];</code>
        * @deprecated datadog.cws.dumpsv1.FlowNode.image_tags is deprecated.
-       *     See proto/cws/dumpsv1/activity_dump.proto;l=425
+       *     See proto/cws/dumpsv1/activity_dump.proto;l=434
        * @param value The bytes of the imageTags to add.
        * @return This builder for chaining.
        */
@@ -59774,7 +60522,7 @@ java.lang.String defaultValue) {
   static {
     java.lang.String[] descriptorData = {
       "\n%proto/cws/dumpsv1/activity_dump.proto\022" +
-      "\023datadog.cws.dumpsv1\"\220\003\n\007SecDump\022\014\n\004host" +
+      "\023datadog.cws.dumpsv1\"\242\003\n\007SecDump\022\014\n\004host" +
       "\030\001 \001(\t\022\017\n\007service\030\002 \001(\t\022\016\n\006source\030\003 \001(\t\022" +
       "/\n\010metadata\030\004 \001(\0132\035.datadog.cws.dumpsv1." +
       "Metadata\022\014\n\004tags\030\005 \003(\t\0226\n\004tree\030\006 \003(\0132(.d" +
@@ -59784,236 +60532,240 @@ java.lang.String defaultValue) {
       "dog.cws.dumpsv1.SecurityContextEntry\022H\n\025" +
       "unattributed_activity\030\t \001(\0132).datadog.cw" +
       "s.dumpsv1.UnattributedActivity\022\037\n\027capabi" +
-      "lities_monitoring\030\n \001(\010\"\315\002\n\010Metadata\022\025\n\r" +
-      "agent_version\030\001 \001(\t\022\024\n\014agent_commit\030\002 \001(" +
-      "\t\022\026\n\016kernel_version\030\003 \001(\t\022\032\n\022linux_distr" +
-      "ibution\030\004 \001(\t\022\014\n\004arch\030\r \001(\t\022\014\n\004name\030\005 \001(" +
-      "\t\022\030\n\020protobuf_version\030\006 \001(\t\022\032\n\022different" +
-      "iate_args\030\007 \001(\010\022\014\n\004comm\030\010 \001(\t\022\024\n\014contain" +
-      "er_id\030\t \001(\t\022\r\n\005start\030\n \001(\004\022\013\n\003end\030\013 \001(\004\022" +
-      "\014\n\004size\030\014 \001(\004\022\025\n\rserialization\030\016 \001(\t\022\021\n\t" +
-      "cgroup_id\030\017 \001(\t\022\026\n\016cgroup_manager\030\020 \001(\t\"" +
-      "\237\002\n\016SeccompProfile\0226\n\004type\030\001 \001(\0162(.datad" +
-      "og.cws.dumpsv1.SeccompProfile.Type\022\036\n\021lo" +
-      "calhost_profile\030\002 \001(\tH\000\210\001\001\0227\n\006filter\030\003 \001" +
-      "(\0132\".datadog.cws.dumpsv1.SeccompFilterH\001" +
-      "\210\001\001\"[\n\004Type\022\020\n\014TYPE_UNKNOWN\020\000\022\023\n\017TYPE_UN" +
-      "CONFINED\020\001\022\030\n\024TYPE_RUNTIME_DEFAULT\020\002\022\022\n\016" +
-      "TYPE_LOCALHOST\020\003B\024\n\022_localhost_profileB\t" +
-      "\n\007_filter\"\276\001\n\rSeccompFilter\022\026\n\016default_a" +
-      "ction\030\001 \001(\t\022B\n\010syscalls\030\002 \003(\01320.datadog." +
-      "cws.dumpsv1.SeccompFilter.SyscallsEntry\032" +
-      "Q\n\rSyscallsEntry\022\013\n\003key\030\001 \001(\t\022/\n\005value\030\002" +
-      " \001(\0132 .datadog.cws.dumpsv1.SyscallRule:\002" +
-      "8\001\"T\n\013SyscallRule\022\016\n\006action\030\001 \001(\t\0225\n\ncon" +
-      "ditions\030\002 \003(\0132!.datadog.cws.dumpsv1.ArgC" +
-      "ondition\"L\n\014ArgCondition\022\021\n\targ_index\030\001 " +
-      "\001(\005\022\n\n\002op\030\002 \001(\t\022\r\n\005value\030\003 \001(\004\022\016\n\006action" +
-      "\030\004 \001(\t\"\262\003\n\017SecurityContext\022\022\n\nprivileged" +
-      "\030\001 \001(\010\0224\n\007seccomp\030\002 \001(\0132#.datadog.cws.du" +
-      "mpsv1.SeccompProfile\022\030\n\020capabilities_add" +
-      "\030\003 \003(\t\022\031\n\021capabilities_drop\030\004 \003(\t\022\034\n\017run" +
-      "_as_non_root\030\005 \001(\010H\000\210\001\001\022\'\n\032allow_privile" +
-      "ge_escalation\030\006 \001(\010H\001\210\001\001\022&\n\031read_only_ro" +
-      "ot_filesystem\030\007 \001(\010H\002\210\001\001\022\027\n\nhost_users\030\010" +
-      " \001(\010H\003\210\001\001\022\024\n\014host_network\030\t \001(\010\022\020\n\010host_" +
-      "pid\030\n \001(\010\022\020\n\010host_ipc\030\013 \001(\010B\022\n\020_run_as_n" +
-      "on_rootB\035\n\033_allow_privilege_escalationB\034" +
-      "\n\032_read_only_root_filesystemB\r\n\013_host_us" +
-      "ers\"\251\001\n\024SecurityContextEntry\022\021\n\tnamespac" +
-      "e\030\001 \001(\t\022\022\n\nowner_kind\030\002 \001(\t\022\022\n\nowner_nam" +
-      "e\030\003 \001(\t\022\026\n\016container_name\030\004 \001(\t\022>\n\020secur" +
-      "ity_context\030\005 \001(\0132$.datadog.cws.dumpsv1." +
-      "SecurityContext\"8\n\017ProfileSelector\022\022\n\nim" +
-      "age_name\030\001 \001(\t\022\021\n\timage_tag\030\002 \001(\t\"\210\002\n\016Pr" +
-      "ofileContext\022\022\n\nfirst_seen\030\001 \001(\004\022\021\n\tlast" +
-      "_seen\030\002 \001(\004\022Q\n\020event_type_state\030\003 \003(\01327." +
-      "datadog.cws.dumpsv1.ProfileContext.Event" +
-      "TypeStateEntry\022\020\n\010syscalls\030\004 \003(\r\022\014\n\004tags" +
-      "\030\005 \003(\t\032\\\n\023EventTypeStateEntry\022\013\n\003key\030\001 \001" +
-      "(\r\0224\n\005value\030\002 \001(\0132%.datadog.cws.dumpsv1." +
-      "event_type_state:\0028\001\"6\n\rImageTagTimes\022\022\n" +
-      "\nfirst_seen\030\001 \001(\004\022\021\n\tlast_seen\030\002 \001(\004\"\255\001\n" +
-      "\010NodeBase\0225\n\004seen\030\001 \003(\0132\'.datadog.cws.du" +
-      "mpsv1.NodeBase.SeenEntry\022\031\n\021last_anomaly" +
-      "_sent\030\002 \001(\004\032O\n\tSeenEntry\022\013\n\003key\030\001 \001(\t\0221\n" +
-      "\005value\030\002 \001(\0132\".datadog.cws.dumpsv1.Image" +
-      "TagTimes:\0028\001\"\207\005\n\017SecurityProfile\022\022\n\006stat" +
-      "us\030\001 \001(\rB\002\030\001\022\023\n\007version\030\002 \001(\tB\002\030\001\022/\n\010met" +
-      "adata\030\003 \001(\0132\035.datadog.cws.dumpsv1.Metada" +
-      "ta\022\020\n\004tags\030\004 \003(\tB\002\030\001\022\024\n\010syscalls\030\005 \003(\rB\002" +
-      "\030\001\0226\n\004tree\030\006 \003(\0132(.datadog.cws.dumpsv1.P" +
-      "rocessActivityNode\022S\n\020profile_contexts\030\007" +
-      " \003(\01329.datadog.cws.dumpsv1.SecurityProfi" +
-      "le.ProfileContextsEntry\0226\n\010selector\030\010 \001(" +
-      "\0132$.datadog.cws.dumpsv1.ProfileSelector\022" +
-      "\020\n\010disabled\030\t \001(\010\022.\n\006mounts\030\n \003(\0132\036.data" +
-      "dog.cws.dumpsv1.MountNode\022D\n\021security_co" +
-      "ntexts\030\013 \003(\0132).datadog.cws.dumpsv1.Secur" +
-      "ityContextEntry\022H\n\025unattributed_activity" +
-      "\030\014 \001(\0132).datadog.cws.dumpsv1.Unattribute" +
-      "dActivity\032[\n\024ProfileContextsEntry\022\013\n\003key" +
-      "\030\001 \001(\t\0222\n\005value\030\002 \001(\0132#.datadog.cws.dump" +
-      "sv1.ProfileContext:\0028\001\"\247\001\n\tMountNode\0220\n\t" +
+      "lities_monitoring\030\n \001(\010\022\020\n\010syscalls\030\013 \003(" +
+      "\r\"\315\002\n\010Metadata\022\025\n\ragent_version\030\001 \001(\t\022\024\n" +
+      "\014agent_commit\030\002 \001(\t\022\026\n\016kernel_version\030\003 " +
+      "\001(\t\022\032\n\022linux_distribution\030\004 \001(\t\022\014\n\004arch\030" +
+      "\r \001(\t\022\014\n\004name\030\005 \001(\t\022\030\n\020protobuf_version\030" +
+      "\006 \001(\t\022\032\n\022differentiate_args\030\007 \001(\010\022\014\n\004com" +
+      "m\030\010 \001(\t\022\024\n\014container_id\030\t \001(\t\022\r\n\005start\030\n" +
+      " \001(\004\022\013\n\003end\030\013 \001(\004\022\014\n\004size\030\014 \001(\004\022\025\n\rseria" +
+      "lization\030\016 \001(\t\022\021\n\tcgroup_id\030\017 \001(\t\022\026\n\016cgr" +
+      "oup_manager\030\020 \001(\t\"\237\002\n\016SeccompProfile\0226\n\004" +
+      "type\030\001 \001(\0162(.datadog.cws.dumpsv1.Seccomp" +
+      "Profile.Type\022\036\n\021localhost_profile\030\002 \001(\tH" +
+      "\000\210\001\001\0227\n\006filter\030\003 \001(\0132\".datadog.cws.dumps" +
+      "v1.SeccompFilterH\001\210\001\001\"[\n\004Type\022\020\n\014TYPE_UN" +
+      "KNOWN\020\000\022\023\n\017TYPE_UNCONFINED\020\001\022\030\n\024TYPE_RUN" +
+      "TIME_DEFAULT\020\002\022\022\n\016TYPE_LOCALHOST\020\003B\024\n\022_l" +
+      "ocalhost_profileB\t\n\007_filter\"\276\001\n\rSeccompF" +
+      "ilter\022\026\n\016default_action\030\001 \001(\t\022B\n\010syscall" +
+      "s\030\002 \003(\01320.datadog.cws.dumpsv1.SeccompFil" +
+      "ter.SyscallsEntry\032Q\n\rSyscallsEntry\022\013\n\003ke" +
+      "y\030\001 \001(\t\022/\n\005value\030\002 \001(\0132 .datadog.cws.dum" +
+      "psv1.SyscallRule:\0028\001\"T\n\013SyscallRule\022\016\n\006a" +
+      "ction\030\001 \001(\t\0225\n\nconditions\030\002 \003(\0132!.datado" +
+      "g.cws.dumpsv1.ArgCondition\"L\n\014ArgConditi" +
+      "on\022\021\n\targ_index\030\001 \001(\005\022\n\n\002op\030\002 \001(\t\022\r\n\005val" +
+      "ue\030\003 \001(\004\022\016\n\006action\030\004 \001(\t\"\262\003\n\017SecurityCon" +
+      "text\022\022\n\nprivileged\030\001 \001(\010\0224\n\007seccomp\030\002 \001(" +
+      "\0132#.datadog.cws.dumpsv1.SeccompProfile\022\030" +
+      "\n\020capabilities_add\030\003 \003(\t\022\031\n\021capabilities" +
+      "_drop\030\004 \003(\t\022\034\n\017run_as_non_root\030\005 \001(\010H\000\210\001" +
+      "\001\022\'\n\032allow_privilege_escalation\030\006 \001(\010H\001\210" +
+      "\001\001\022&\n\031read_only_root_filesystem\030\007 \001(\010H\002\210" +
+      "\001\001\022\027\n\nhost_users\030\010 \001(\010H\003\210\001\001\022\024\n\014host_netw" +
+      "ork\030\t \001(\010\022\020\n\010host_pid\030\n \001(\010\022\020\n\010host_ipc\030" +
+      "\013 \001(\010B\022\n\020_run_as_non_rootB\035\n\033_allow_priv" +
+      "ilege_escalationB\034\n\032_read_only_root_file" +
+      "systemB\r\n\013_host_users\"\251\001\n\024SecurityContex" +
+      "tEntry\022\021\n\tnamespace\030\001 \001(\t\022\022\n\nowner_kind\030" +
+      "\002 \001(\t\022\022\n\nowner_name\030\003 \001(\t\022\026\n\016container_n" +
+      "ame\030\004 \001(\t\022>\n\020security_context\030\005 \001(\0132$.da" +
+      "tadog.cws.dumpsv1.SecurityContext\"8\n\017Pro" +
+      "fileSelector\022\022\n\nimage_name\030\001 \001(\t\022\021\n\timag" +
+      "e_tag\030\002 \001(\t\"\210\002\n\016ProfileContext\022\022\n\nfirst_" +
+      "seen\030\001 \001(\004\022\021\n\tlast_seen\030\002 \001(\004\022Q\n\020event_t" +
+      "ype_state\030\003 \003(\01327.datadog.cws.dumpsv1.Pr" +
+      "ofileContext.EventTypeStateEntry\022\020\n\010sysc" +
+      "alls\030\004 \003(\r\022\014\n\004tags\030\005 \003(\t\032\\\n\023EventTypeSta" +
+      "teEntry\022\013\n\003key\030\001 \001(\r\0224\n\005value\030\002 \001(\0132%.da" +
+      "tadog.cws.dumpsv1.event_type_state:\0028\001\"Q" +
+      "\n\rImageTagTimes\022\022\n\nfirst_seen\030\001 \001(\004\022\021\n\tl" +
+      "ast_seen\030\002 \001(\004\022\031\n\021last_anomaly_sent\030\003 \001(" +
+      "\004\"\255\001\n\010NodeBase\0225\n\004seen\030\001 \003(\0132\'.datadog.c" +
+      "ws.dumpsv1.NodeBase.SeenEntry\022\031\n\021last_an" +
+      "omaly_sent\030\002 \001(\004\032O\n\tSeenEntry\022\013\n\003key\030\001 \001" +
+      "(\t\0221\n\005value\030\002 \001(\0132\".datadog.cws.dumpsv1." +
+      "ImageTagTimes:\0028\001\"\207\005\n\017SecurityProfile\022\022\n" +
+      "\006status\030\001 \001(\rB\002\030\001\022\023\n\007version\030\002 \001(\tB\002\030\001\022/" +
+      "\n\010metadata\030\003 \001(\0132\035.datadog.cws.dumpsv1.M" +
+      "etadata\022\020\n\004tags\030\004 \003(\tB\002\030\001\022\024\n\010syscalls\030\005 " +
+      "\003(\rB\002\030\001\0226\n\004tree\030\006 \003(\0132(.datadog.cws.dump" +
+      "sv1.ProcessActivityNode\022S\n\020profile_conte" +
+      "xts\030\007 \003(\01329.datadog.cws.dumpsv1.Security" +
+      "Profile.ProfileContextsEntry\0226\n\010selector" +
+      "\030\010 \001(\0132$.datadog.cws.dumpsv1.ProfileSele" +
+      "ctor\022\020\n\010disabled\030\t \001(\010\022.\n\006mounts\030\n \003(\0132\036" +
+      ".datadog.cws.dumpsv1.MountNode\022D\n\021securi" +
+      "ty_contexts\030\013 \003(\0132).datadog.cws.dumpsv1." +
+      "SecurityContextEntry\022H\n\025unattributed_act" +
+      "ivity\030\014 \001(\0132).datadog.cws.dumpsv1.Unattr" +
+      "ibutedActivity\032[\n\024ProfileContextsEntry\022\013" +
+      "\n\003key\030\001 \001(\t\0222\n\005value\030\002 \001(\0132#.datadog.cws" +
+      ".dumpsv1.ProfileContext:\0028\001\"\247\001\n\tMountNod" +
+      "e\0220\n\tnode_base\030\001 \001(\0132\035.datadog.cws.dumps" +
+      "v1.NodeBase\022\023\n\013mount_point\030\002 \001(\t\022\022\n\nmoun" +
+      "t_root\030\003 \001(\t\022\022\n\nfilesystem\030\004 \001(\t\022\023\n\013moun" +
+      "t_flags\030\005 \001(\r\022\026\n\016base_namespace\030\006 \001(\010\"\347\005" +
+      "\n\023ProcessActivityNode\0221\n\007process\030\001 \001(\0132 " +
+      ".datadog.cws.dumpsv1.ProcessInfo\022<\n\017gene" +
+      "ration_type\030\010 \001(\0162#.datadog.cws.dumpsv1." +
+      "GenerationType\0227\n\rmatched_rules\030\t \003(\0132 ." +
+      "datadog.cws.dumpsv1.MatchedRule\022:\n\010child" +
+      "ren\030\003 \003(\0132(.datadog.cws.dumpsv1.ProcessA" +
+      "ctivityNode\0224\n\005files\030\004 \003(\0132%.datadog.cws" +
+      ".dumpsv1.FileActivityNode\022/\n\tdns_names\030\005" +
+      " \003(\0132\034.datadog.cws.dumpsv1.DNSNode\0220\n\007so" +
+      "ckets\030\006 \003(\0132\037.datadog.cws.dumpsv1.Socket" +
+      "Node\022\024\n\010syscalls\030\007 \003(\rB\002\030\001\022\026\n\nimage_tags" +
+      "\030\n \003(\tB\002\030\001\0220\n\tnode_base\030\016 \001(\0132\035.datadog." +
+      "cws.dumpsv1.NodeBase\0222\n\013imds_events\030\013 \003(" +
+      "\0132\035.datadog.cws.dumpsv1.IMDSNode\0227\n\rsysc" +
+      "all_nodes\030\014 \003(\0132 .datadog.cws.dumpsv1.Sy" +
+      "scallNode\022?\n\017network_devices\030\r \003(\0132&.dat" +
+      "adog.cws.dumpsv1.NetworkDeviceNode\022=\n\020ca" +
+      "pability_nodes\030\017 \003(\0132#.datadog.cws.dumps" +
+      "v1.CapabilityNodeJ\004\010\002\020\003\"\316\003\n\024Unattributed" +
+      "Activity\0220\n\tnode_base\030\001 \001(\0132\035.datadog.cw" +
+      "s.dumpsv1.NodeBase\0224\n\005files\030\002 \003(\0132%.data" +
+      "dog.cws.dumpsv1.FileActivityNode\022/\n\tdns_" +
+      "names\030\003 \003(\0132\034.datadog.cws.dumpsv1.DNSNod" +
+      "e\0220\n\007sockets\030\004 \003(\0132\037.datadog.cws.dumpsv1" +
+      ".SocketNode\0222\n\013imds_events\030\005 \003(\0132\035.datad" +
+      "og.cws.dumpsv1.IMDSNode\0227\n\rsyscall_nodes" +
+      "\030\006 \003(\0132 .datadog.cws.dumpsv1.SyscallNode" +
+      "\022?\n\017network_devices\030\007 \003(\0132&.datadog.cws." +
+      "dumpsv1.NetworkDeviceNode\022=\n\020capability_" +
+      "nodes\030\010 \003(\0132#.datadog.cws.dumpsv1.Capabi" +
+      "lityNode\"\331\003\n\013ProcessInfo\022\013\n\003pid\030\001 \001(\r\022\013\n" +
+      "\003tid\030\002 \001(\r\022\014\n\004ppid\030\003 \001(\r\022\022\n\006cookie\030\004 \001(\r" +
+      "B\002\030\001\022\021\n\tis_thread\030\005 \001(\010\022+\n\004file\030\006 \001(\0132\035." +
+      "datadog.cws.dumpsv1.FileInfo\022\024\n\014containe" +
+      "r_id\030\007 \001(\t\022\023\n\007span_id\030\010 \001(\004B\002\030\001\022\024\n\010trace" +
+      "_id\030\t \001(\004B\002\030\001\022\013\n\003tty\030\n \001(\t\022\014\n\004comm\030\013 \001(\t" +
+      "\022\021\n\tfork_time\030\014 \001(\004\022\021\n\texit_time\030\r \001(\004\022\021" +
+      "\n\texec_time\030\016 \001(\004\0225\n\013credentials\030\017 \001(\0132 " +
+      ".datadog.cws.dumpsv1.Credentials\022\014\n\004args" +
+      "\030\020 \003(\t\022\r\n\005argv0\030\021 \001(\t\022\026\n\016args_truncated\030" +
+      "\022 \001(\010\022\014\n\004envs\030\023 \003(\t\022\026\n\016envs_truncated\030\024 " +
+      "\001(\010\022\025\n\ris_exec_child\030\025 \001(\010\022\020\n\010cookie64\030\026" +
+      " \001(\004\"\242\003\n\020FileActivityNode\0227\n\rmatched_rul" +
+      "es\030\t \003(\0132 .datadog.cws.dumpsv1.MatchedRu" +
+      "le\022\026\n\nimage_tags\030\n \003(\tB\002\030\001\0220\n\tnode_base\030" +
+      "\013 \001(\0132\035.datadog.cws.dumpsv1.NodeBase\022\014\n\004" +
+      "name\030\001 \001(\t\022\022\n\nis_pattern\030\007 \001(\010\022+\n\004file\030\002" +
+      " \001(\0132\035.datadog.cws.dumpsv1.FileInfo\022<\n\017g" +
+      "eneration_type\030\010 \001(\0162#.datadog.cws.dumps" +
+      "v1.GenerationType\022\022\n\nfirst_seen\030\004 \001(\004\022+\n" +
+      "\004open\030\005 \001(\0132\035.datadog.cws.dumpsv1.OpenNo" +
+      "de\0227\n\010children\030\006 \003(\0132%.datadog.cws.dumps" +
+      "v1.FileActivityNodeJ\004\010\003\020\004\"7\n\010OpenNode\022\016\n" +
+      "\006retval\030\001 \001(\022\022\r\n\005flags\030\002 \001(\r\022\014\n\004mode\030\003 \001" +
+      "(\r\"\274\001\n\007DNSNode\0227\n\rmatched_rules\030\002 \003(\0132 ." +
+      "datadog.cws.dumpsv1.MatchedRule\022\026\n\nimage" +
+      "_tags\030\003 \003(\tB\002\030\001\0220\n\tnode_base\030\004 \001(\0132\035.dat" +
+      "adog.cws.dumpsv1.NodeBase\022.\n\010requests\030\001 " +
+      "\003(\0132\034.datadog.cws.dumpsv1.DNSInfo\"\273\001\n\007DN" +
+      "SInfo\022\014\n\004name\030\001 \001(\t\022\014\n\004type\030\002 \001(\r\022\r\n\005cla" +
+      "ss\030\003 \001(\r\022\014\n\004size\030\004 \001(\r\022\r\n\005count\030\005 \001(\r\0226\n" +
+      "\010response\030\006 \001(\0132$.datadog.cws.dumpsv1.DN" +
+      "SResponseInfo\0220\n\tnode_base\030\007 \001(\0132\035.datad" +
+      "og.cws.dumpsv1.NodeBase\".\n\017DNSResponseIn" +
+      "fo\022\013\n\003ips\030\001 \003(\t\022\016\n\006cnames\030\002 \003(\t\"h\n\013Sysca" +
+      "llNode\022\026\n\nimage_tags\030\001 \003(\tB\002\030\001\0220\n\tnode_b" +
+      "ase\030\003 \001(\0132\035.datadog.cws.dumpsv1.NodeBase" +
+      "\022\017\n\007syscall\030\002 \001(\005\"\254\001\n\016CapabilityNode\0220\n\t" +
       "node_base\030\001 \001(\0132\035.datadog.cws.dumpsv1.No" +
-      "deBase\022\023\n\013mount_point\030\002 \001(\t\022\022\n\nmount_roo" +
-      "t\030\003 \001(\t\022\022\n\nfilesystem\030\004 \001(\t\022\023\n\013mount_fla" +
-      "gs\030\005 \001(\r\022\026\n\016base_namespace\030\006 \001(\010\"\347\005\n\023Pro" +
-      "cessActivityNode\0221\n\007process\030\001 \001(\0132 .data" +
-      "dog.cws.dumpsv1.ProcessInfo\022<\n\017generatio" +
-      "n_type\030\010 \001(\0162#.datadog.cws.dumpsv1.Gener" +
-      "ationType\0227\n\rmatched_rules\030\t \003(\0132 .datad" +
-      "og.cws.dumpsv1.MatchedRule\022:\n\010children\030\003" +
-      " \003(\0132(.datadog.cws.dumpsv1.ProcessActivi" +
-      "tyNode\0224\n\005files\030\004 \003(\0132%.datadog.cws.dump" +
-      "sv1.FileActivityNode\022/\n\tdns_names\030\005 \003(\0132" +
-      "\034.datadog.cws.dumpsv1.DNSNode\0220\n\007sockets" +
-      "\030\006 \003(\0132\037.datadog.cws.dumpsv1.SocketNode\022" +
-      "\024\n\010syscalls\030\007 \003(\rB\002\030\001\022\026\n\nimage_tags\030\n \003(" +
-      "\tB\002\030\001\0220\n\tnode_base\030\016 \001(\0132\035.datadog.cws.d" +
-      "umpsv1.NodeBase\0222\n\013imds_events\030\013 \003(\0132\035.d" +
-      "atadog.cws.dumpsv1.IMDSNode\0227\n\rsyscall_n" +
-      "odes\030\014 \003(\0132 .datadog.cws.dumpsv1.Syscall" +
-      "Node\022?\n\017network_devices\030\r \003(\0132&.datadog." +
-      "cws.dumpsv1.NetworkDeviceNode\022=\n\020capabil" +
-      "ity_nodes\030\017 \003(\0132#.datadog.cws.dumpsv1.Ca" +
-      "pabilityNodeJ\004\010\002\020\003\"\316\003\n\024UnattributedActiv" +
-      "ity\0220\n\tnode_base\030\001 \001(\0132\035.datadog.cws.dum" +
-      "psv1.NodeBase\0224\n\005files\030\002 \003(\0132%.datadog.c" +
-      "ws.dumpsv1.FileActivityNode\022/\n\tdns_names" +
-      "\030\003 \003(\0132\034.datadog.cws.dumpsv1.DNSNode\0220\n\007" +
-      "sockets\030\004 \003(\0132\037.datadog.cws.dumpsv1.Sock" +
-      "etNode\0222\n\013imds_events\030\005 \003(\0132\035.datadog.cw" +
-      "s.dumpsv1.IMDSNode\0227\n\rsyscall_nodes\030\006 \003(" +
-      "\0132 .datadog.cws.dumpsv1.SyscallNode\022?\n\017n" +
-      "etwork_devices\030\007 \003(\0132&.datadog.cws.dumps" +
-      "v1.NetworkDeviceNode\022=\n\020capability_nodes" +
-      "\030\010 \003(\0132#.datadog.cws.dumpsv1.CapabilityN" +
-      "ode\"\331\003\n\013ProcessInfo\022\013\n\003pid\030\001 \001(\r\022\013\n\003tid\030" +
-      "\002 \001(\r\022\014\n\004ppid\030\003 \001(\r\022\022\n\006cookie\030\004 \001(\rB\002\030\001\022" +
-      "\021\n\tis_thread\030\005 \001(\010\022+\n\004file\030\006 \001(\0132\035.datad" +
-      "og.cws.dumpsv1.FileInfo\022\024\n\014container_id\030" +
-      "\007 \001(\t\022\023\n\007span_id\030\010 \001(\004B\002\030\001\022\024\n\010trace_id\030\t" +
-      " \001(\004B\002\030\001\022\013\n\003tty\030\n \001(\t\022\014\n\004comm\030\013 \001(\t\022\021\n\tf" +
-      "ork_time\030\014 \001(\004\022\021\n\texit_time\030\r \001(\004\022\021\n\texe" +
-      "c_time\030\016 \001(\004\0225\n\013credentials\030\017 \001(\0132 .data" +
-      "dog.cws.dumpsv1.Credentials\022\014\n\004args\030\020 \003(" +
-      "\t\022\r\n\005argv0\030\021 \001(\t\022\026\n\016args_truncated\030\022 \001(\010" +
-      "\022\014\n\004envs\030\023 \003(\t\022\026\n\016envs_truncated\030\024 \001(\010\022\025" +
-      "\n\ris_exec_child\030\025 \001(\010\022\020\n\010cookie64\030\026 \001(\004\"" +
-      "\242\003\n\020FileActivityNode\0227\n\rmatched_rules\030\t " +
-      "\003(\0132 .datadog.cws.dumpsv1.MatchedRule\022\026\n" +
-      "\nimage_tags\030\n \003(\tB\002\030\001\0220\n\tnode_base\030\013 \001(\013" +
-      "2\035.datadog.cws.dumpsv1.NodeBase\022\014\n\004name\030" +
-      "\001 \001(\t\022\022\n\nis_pattern\030\007 \001(\010\022+\n\004file\030\002 \001(\0132" +
-      "\035.datadog.cws.dumpsv1.FileInfo\022<\n\017genera" +
-      "tion_type\030\010 \001(\0162#.datadog.cws.dumpsv1.Ge" +
-      "nerationType\022\022\n\nfirst_seen\030\004 \001(\004\022+\n\004open" +
-      "\030\005 \001(\0132\035.datadog.cws.dumpsv1.OpenNode\0227\n" +
-      "\010children\030\006 \003(\0132%.datadog.cws.dumpsv1.Fi" +
-      "leActivityNodeJ\004\010\003\020\004\"7\n\010OpenNode\022\016\n\006retv" +
-      "al\030\001 \001(\022\022\r\n\005flags\030\002 \001(\r\022\014\n\004mode\030\003 \001(\r\"\274\001" +
-      "\n\007DNSNode\0227\n\rmatched_rules\030\002 \003(\0132 .datad" +
-      "og.cws.dumpsv1.MatchedRule\022\026\n\nimage_tags" +
-      "\030\003 \003(\tB\002\030\001\0220\n\tnode_base\030\004 \001(\0132\035.datadog." +
-      "cws.dumpsv1.NodeBase\022.\n\010requests\030\001 \003(\0132\034" +
-      ".datadog.cws.dumpsv1.DNSInfo\"\211\001\n\007DNSInfo" +
-      "\022\014\n\004name\030\001 \001(\t\022\014\n\004type\030\002 \001(\r\022\r\n\005class\030\003 " +
-      "\001(\r\022\014\n\004size\030\004 \001(\r\022\r\n\005count\030\005 \001(\r\0226\n\010resp" +
-      "onse\030\006 \001(\0132$.datadog.cws.dumpsv1.DNSResp" +
-      "onseInfo\".\n\017DNSResponseInfo\022\013\n\003ips\030\001 \003(\t" +
-      "\022\016\n\006cnames\030\002 \003(\t\"h\n\013SyscallNode\022\026\n\nimage" +
-      "_tags\030\001 \003(\tB\002\030\001\0220\n\tnode_base\030\003 \001(\0132\035.dat" +
-      "adog.cws.dumpsv1.NodeBase\022\017\n\007syscall\030\002 \001" +
-      "(\005\"\254\001\n\016CapabilityNode\0220\n\tnode_base\030\001 \001(\013" +
-      "2\035.datadog.cws.dumpsv1.NodeBase\022\022\n\ncapab" +
-      "ility\030\002 \001(\004\022\022\n\nis_capable\030\003 \001(\010\022 \n\030is_at" +
-      "tempted_host_userns\030\004 \001(\010\022\036\n\026is_capable_" +
-      "host_userns\030\005 \001(\010\"\274\001\n\010IMDSNode\0227\n\rmatche" +
-      "d_rules\030\001 \003(\0132 .datadog.cws.dumpsv1.Matc" +
-      "hedRule\022\026\n\nimage_tags\030\002 \003(\tB\002\030\001\0220\n\tnode_" +
-      "base\030\004 \001(\0132\035.datadog.cws.dumpsv1.NodeBas" +
-      "e\022-\n\005event\030\003 \001(\0132\036.datadog.cws.dumpsv1.I" +
-      "MDSEvent\"\240\001\n\tIMDSEvent\022\014\n\004type\030\001 \001(\t\022\026\n\016" +
-      "cloud_provider\030\002 \001(\t\022\013\n\003url\030\003 \001(\t\022\014\n\004hos" +
-      "t\030\004 \001(\t\022\022\n\nuser_agent\030\005 \001(\t\022\016\n\006server\030\006 " +
-      "\001(\t\022.\n\003aws\030\007 \001(\0132!.datadog.cws.dumpsv1.A" +
-      "WSIMDSEvent\"m\n\014AWSIMDSEvent\022\022\n\nis_imds_v" +
-      "2\030\001 \001(\010\022I\n\024security_credentials\030\002 \001(\0132+." +
-      "datadog.cws.dumpsv1.AWSSecurityCredentia" +
-      "ls\"y\n\026AWSSecurityCredentials\022\014\n\004code\030\001 \001" +
-      "(\t\022\014\n\004type\030\002 \001(\t\022\025\n\raccess_key_id\030\003 \001(\t\022" +
-      "\024\n\014last_updated\030\004 \001(\t\022\026\n\016expiration_raw\030" +
-      "\005 \001(\t\"\272\004\n\010FileInfo\022\013\n\003uid\030\001 \001(\r\022\014\n\004user\030" +
-      "\002 \001(\t\022\013\n\003gid\030\003 \001(\r\022\r\n\005group\030\004 \001(\t\022\014\n\004mod" +
-      "e\030\005 \001(\r\022\r\n\005ctime\030\006 \001(\004\022\r\n\005mtime\030\007 \001(\004\022\020\n" +
-      "\010mount_id\030\010 \001(\r\022\r\n\005inode\030\t \001(\004\022\026\n\016in_upp" +
-      "er_layer\030\n \001(\010\022\014\n\004path\030\013 \001(\t\022\020\n\010basename" +
-      "\030\014 \001(\t\022\022\n\nfilesystem\030\r \001(\t\022\024\n\014package_na" +
-      "me\030\016 \001(\t\022\027\n\017package_version\030\017 \001(\t\022\032\n\rpac" +
-      "kage_epoch\030\023 \001(\rH\000\210\001\001\022\034\n\017package_release" +
-      "\030\024 \001(\tH\001\210\001\001\022\033\n\023package_src_version\030\020 \001(\t" +
-      "\022\036\n\021package_src_epoch\030\025 \001(\rH\002\210\001\001\022 \n\023pack" +
-      "age_src_release\030\026 \001(\tH\003\210\001\001\022\016\n\006hashes\030\021 \003" +
-      "(\t\0222\n\nhash_state\030\022 \001(\0162\036.datadog.cws.dum" +
-      "psv1.HashStateB\020\n\016_package_epochB\022\n\020_pac" +
-      "kage_releaseB\024\n\022_package_src_epochB\026\n\024_p" +
-      "ackage_src_release\"\224\002\n\013Credentials\022\013\n\003ui" +
-      "d\030\001 \001(\r\022\013\n\003gid\030\002 \001(\r\022\014\n\004user\030\003 \001(\t\022\r\n\005gr" +
-      "oup\030\004 \001(\t\022\025\n\reffective_uid\030\005 \001(\r\022\025\n\reffe" +
-      "ctive_gid\030\006 \001(\r\022\026\n\016effective_user\030\007 \001(\t\022" +
-      "\027\n\017effective_group\030\010 \001(\t\022\016\n\006fs_uid\030\t \001(\r" +
-      "\022\016\n\006fs_gid\030\n \001(\r\022\017\n\007fs_user\030\013 \001(\t\022\020\n\010fs_" +
-      "group\030\014 \001(\t\022\025\n\rcap_effective\030\r \001(\004\022\025\n\rca" +
-      "p_permitted\030\016 \001(\004\"|\n\nSocketNode\022\016\n\006famil" +
-      "y\030\001 \001(\t\022+\n\004bind\030\002 \003(\0132\035.datadog.cws.dump" +
-      "sv1.BindNode\0221\n\007connect\030\003 \003(\0132 .datadog." +
-      "cws.dumpsv1.ConnectNode\"\271\001\n\010BindNode\0227\n\r" +
-      "matched_rules\030\003 \003(\0132 .datadog.cws.dumpsv" +
-      "1.MatchedRule\022\026\n\nimage_tags\030\004 \003(\tB\002\030\001\0220\n" +
-      "\tnode_base\030\006 \001(\0132\035.datadog.cws.dumpsv1.N" +
-      "odeBase\022\014\n\004port\030\001 \001(\r\022\n\n\002ip\030\002 \001(\t\022\020\n\010pro" +
-      "tocol\030\005 \001(\r\"\244\001\n\013ConnectNode\0227\n\rmatched_r" +
-      "ules\030\003 \003(\0132 .datadog.cws.dumpsv1.Matched" +
-      "Rule\0220\n\tnode_base\030\004 \001(\0132\035.datadog.cws.du" +
-      "mpsv1.NodeBase\022\014\n\004port\030\001 \001(\r\022\n\n\002ip\030\002 \001(\t" +
-      "\022\020\n\010protocol\030\005 \001(\r\"\257\001\n\021NetworkDeviceNode" +
-      "\0227\n\rmatched_rules\030\001 \003(\0132 .datadog.cws.du" +
-      "mpsv1.MatchedRule\022\r\n\005netns\030\002 \001(\r\022\017\n\007ifin" +
-      "dex\030\003 \001(\r\022\016\n\006ifname\030\004 \001(\t\0221\n\nflow_nodes\030" +
-      "\005 \003(\0132\035.datadog.cws.dumpsv1.FlowNode\"\322\002\n" +
-      "\010FlowNode\022\026\n\nimage_tags\030\001 \003(\tB\002\030\001\0220\n\tnod" +
-      "e_base\030\010 \001(\0132\035.datadog.cws.dumpsv1.NodeB" +
-      "ase\0222\n\006source\030\002 \001(\0132\".datadog.cws.dumpsv" +
-      "1.IPPortContext\0227\n\013destination\030\003 \001(\0132\".d" +
-      "atadog.cws.dumpsv1.IPPortContext\022\023\n\013l3_p" +
-      "rotocol\030\004 \001(\r\022\023\n\013l4_protocol\030\005 \001(\r\0222\n\007in" +
-      "gress\030\006 \001(\0132!.datadog.cws.dumpsv1.Networ" +
-      "kStats\0221\n\006egress\030\007 \001(\0132!.datadog.cws.dum" +
-      "psv1.NetworkStats\")\n\rIPPortContext\022\n\n\002ip" +
-      "\030\001 \001(\t\022\014\n\004port\030\002 \001(\r\"7\n\014NetworkStats\022\021\n\t" +
-      "data_size\030\001 \001(\004\022\024\n\014packet_count\030\002 \001(\004\"\325\001" +
-      "\n\013MatchedRule\022\017\n\007rule_id\030\001 \001(\t\022\024\n\014rule_v" +
-      "ersion\030\002 \001(\t\022\023\n\013policy_name\030\003 \001(\t\022\026\n\016pol" +
-      "icy_version\030\004 \001(\t\022A\n\trule_tags\030\005 \003(\0132..d" +
-      "atadog.cws.dumpsv1.MatchedRule.RuleTagsE" +
-      "ntry\032/\n\rRuleTagsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005va" +
-      "lue\030\002 \001(\t:\0028\001\"t\n\020event_type_state\022\031\n\021las" +
-      "t_anomaly_nano\030\001 \001(\004\022E\n\023event_profile_st" +
-      "ate\030\002 \001(\0162(.datadog.cws.dumpsv1.event_pr" +
-      "ofile_state*\271\001\n\tHashState\022\013\n\007NO_HASH\020\000\022\010" +
-      "\n\004DONE\020\001\022\022\n\016FILE_NOT_FOUND\020\002\022\035\n\031PATHNAME" +
-      "_RESOLUTION_ERROR\020\003\022\020\n\014FILE_TOO_BIG\020\004\022\035\n" +
-      "\031EVENT_TYPE_NOT_CONFIGURED\020\005\022\031\n\025HASH_WAS" +
-      "_RATE_LIMITED\020\006\022\026\n\022UNKNOWN_HASH_ERROR\020\007*" +
-      "8\n\016GenerationType\022\013\n\007UNKNOWN\020\000\022\013\n\007RUNTIM" +
-      "E\020\001\022\014\n\010SNAPSHOT\020\002*\220\001\n\023event_profile_stat" +
-      "e\022\016\n\nNO_PROFILE\020\000\022\027\n\023PROFILE_AT_MAX_SIZE" +
-      "\020\001\022\024\n\020UNSTABLE_PROFILE\020\002\022\022\n\016STABLE_PROFI" +
-      "LE\020\003\022\021\n\rAUTO_LEARNING\020\004\022\023\n\017WORKLOAD_WARM" +
-      "UP\020\005BU\n\022com.dd.cws.adv1.pbB\014SecDumpProto" +
-      "P\000Z/github.com/DataDog/agent-payload/v5/" +
-      "cws/dumpsv1b\006proto3"
+      "deBase\022\022\n\ncapability\030\002 \001(\004\022\022\n\nis_capable" +
+      "\030\003 \001(\010\022 \n\030is_attempted_host_userns\030\004 \001(\010" +
+      "\022\036\n\026is_capable_host_userns\030\005 \001(\010\"\274\001\n\010IMD" +
+      "SNode\0227\n\rmatched_rules\030\001 \003(\0132 .datadog.c" +
+      "ws.dumpsv1.MatchedRule\022\026\n\nimage_tags\030\002 \003" +
+      "(\tB\002\030\001\0220\n\tnode_base\030\004 \001(\0132\035.datadog.cws." +
+      "dumpsv1.NodeBase\022-\n\005event\030\003 \001(\0132\036.datado" +
+      "g.cws.dumpsv1.IMDSEvent\"\240\001\n\tIMDSEvent\022\014\n" +
+      "\004type\030\001 \001(\t\022\026\n\016cloud_provider\030\002 \001(\t\022\013\n\003u" +
+      "rl\030\003 \001(\t\022\014\n\004host\030\004 \001(\t\022\022\n\nuser_agent\030\005 \001" +
+      "(\t\022\016\n\006server\030\006 \001(\t\022.\n\003aws\030\007 \001(\0132!.datado" +
+      "g.cws.dumpsv1.AWSIMDSEvent\"m\n\014AWSIMDSEve" +
+      "nt\022\022\n\nis_imds_v2\030\001 \001(\010\022I\n\024security_crede" +
+      "ntials\030\002 \001(\0132+.datadog.cws.dumpsv1.AWSSe" +
+      "curityCredentials\"y\n\026AWSSecurityCredenti" +
+      "als\022\014\n\004code\030\001 \001(\t\022\014\n\004type\030\002 \001(\t\022\025\n\racces" +
+      "s_key_id\030\003 \001(\t\022\024\n\014last_updated\030\004 \001(\t\022\026\n\016" +
+      "expiration_raw\030\005 \001(\t\"\272\004\n\010FileInfo\022\013\n\003uid" +
+      "\030\001 \001(\r\022\014\n\004user\030\002 \001(\t\022\013\n\003gid\030\003 \001(\r\022\r\n\005gro" +
+      "up\030\004 \001(\t\022\014\n\004mode\030\005 \001(\r\022\r\n\005ctime\030\006 \001(\004\022\r\n" +
+      "\005mtime\030\007 \001(\004\022\020\n\010mount_id\030\010 \001(\r\022\r\n\005inode\030" +
+      "\t \001(\004\022\026\n\016in_upper_layer\030\n \001(\010\022\014\n\004path\030\013 " +
+      "\001(\t\022\020\n\010basename\030\014 \001(\t\022\022\n\nfilesystem\030\r \001(" +
+      "\t\022\024\n\014package_name\030\016 \001(\t\022\027\n\017package_versi" +
+      "on\030\017 \001(\t\022\032\n\rpackage_epoch\030\023 \001(\rH\000\210\001\001\022\034\n\017" +
+      "package_release\030\024 \001(\tH\001\210\001\001\022\033\n\023package_sr" +
+      "c_version\030\020 \001(\t\022\036\n\021package_src_epoch\030\025 \001" +
+      "(\rH\002\210\001\001\022 \n\023package_src_release\030\026 \001(\tH\003\210\001" +
+      "\001\022\016\n\006hashes\030\021 \003(\t\0222\n\nhash_state\030\022 \001(\0162\036." +
+      "datadog.cws.dumpsv1.HashStateB\020\n\016_packag" +
+      "e_epochB\022\n\020_package_releaseB\024\n\022_package_" +
+      "src_epochB\026\n\024_package_src_release\"\224\002\n\013Cr" +
+      "edentials\022\013\n\003uid\030\001 \001(\r\022\013\n\003gid\030\002 \001(\r\022\014\n\004u" +
+      "ser\030\003 \001(\t\022\r\n\005group\030\004 \001(\t\022\025\n\reffective_ui" +
+      "d\030\005 \001(\r\022\025\n\reffective_gid\030\006 \001(\r\022\026\n\016effect" +
+      "ive_user\030\007 \001(\t\022\027\n\017effective_group\030\010 \001(\t\022" +
+      "\016\n\006fs_uid\030\t \001(\r\022\016\n\006fs_gid\030\n \001(\r\022\017\n\007fs_us" +
+      "er\030\013 \001(\t\022\020\n\010fs_group\030\014 \001(\t\022\025\n\rcap_effect" +
+      "ive\030\r \001(\004\022\025\n\rcap_permitted\030\016 \001(\004\"\256\001\n\nSoc" +
+      "ketNode\022\016\n\006family\030\001 \001(\t\022+\n\004bind\030\002 \003(\0132\035." +
+      "datadog.cws.dumpsv1.BindNode\0221\n\007connect\030" +
+      "\003 \003(\0132 .datadog.cws.dumpsv1.ConnectNode\022" +
+      "0\n\tnode_base\030\004 \001(\0132\035.datadog.cws.dumpsv1" +
+      ".NodeBase\"\271\001\n\010BindNode\0227\n\rmatched_rules\030" +
+      "\003 \003(\0132 .datadog.cws.dumpsv1.MatchedRule\022" +
+      "\026\n\nimage_tags\030\004 \003(\tB\002\030\001\0220\n\tnode_base\030\006 \001" +
+      "(\0132\035.datadog.cws.dumpsv1.NodeBase\022\014\n\004por" +
+      "t\030\001 \001(\r\022\n\n\002ip\030\002 \001(\t\022\020\n\010protocol\030\005 \001(\r\"\244\001" +
+      "\n\013ConnectNode\0227\n\rmatched_rules\030\003 \003(\0132 .d" +
+      "atadog.cws.dumpsv1.MatchedRule\0220\n\tnode_b" +
+      "ase\030\004 \001(\0132\035.datadog.cws.dumpsv1.NodeBase" +
+      "\022\014\n\004port\030\001 \001(\r\022\n\n\002ip\030\002 \001(\t\022\020\n\010protocol\030\005" +
+      " \001(\r\"\257\001\n\021NetworkDeviceNode\0227\n\rmatched_ru" +
+      "les\030\001 \003(\0132 .datadog.cws.dumpsv1.MatchedR" +
+      "ule\022\r\n\005netns\030\002 \001(\r\022\017\n\007ifindex\030\003 \001(\r\022\016\n\006i" +
+      "fname\030\004 \001(\t\0221\n\nflow_nodes\030\005 \003(\0132\035.datado" +
+      "g.cws.dumpsv1.FlowNode\"\322\002\n\010FlowNode\022\026\n\ni" +
+      "mage_tags\030\001 \003(\tB\002\030\001\0220\n\tnode_base\030\010 \001(\0132\035" +
+      ".datadog.cws.dumpsv1.NodeBase\0222\n\006source\030" +
+      "\002 \001(\0132\".datadog.cws.dumpsv1.IPPortContex" +
+      "t\0227\n\013destination\030\003 \001(\0132\".datadog.cws.dum" +
+      "psv1.IPPortContext\022\023\n\013l3_protocol\030\004 \001(\r\022" +
+      "\023\n\013l4_protocol\030\005 \001(\r\0222\n\007ingress\030\006 \001(\0132!." +
+      "datadog.cws.dumpsv1.NetworkStats\0221\n\006egre" +
+      "ss\030\007 \001(\0132!.datadog.cws.dumpsv1.NetworkSt" +
+      "ats\")\n\rIPPortContext\022\n\n\002ip\030\001 \001(\t\022\014\n\004port" +
+      "\030\002 \001(\r\"7\n\014NetworkStats\022\021\n\tdata_size\030\001 \001(" +
+      "\004\022\024\n\014packet_count\030\002 \001(\004\"\325\001\n\013MatchedRule\022" +
+      "\017\n\007rule_id\030\001 \001(\t\022\024\n\014rule_version\030\002 \001(\t\022\023" +
+      "\n\013policy_name\030\003 \001(\t\022\026\n\016policy_version\030\004 " +
+      "\001(\t\022A\n\trule_tags\030\005 \003(\0132..datadog.cws.dum" +
+      "psv1.MatchedRule.RuleTagsEntry\032/\n\rRuleTa" +
+      "gsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"" +
+      "t\n\020event_type_state\022\031\n\021last_anomaly_nano" +
+      "\030\001 \001(\004\022E\n\023event_profile_state\030\002 \001(\0162(.da" +
+      "tadog.cws.dumpsv1.event_profile_state*\271\001" +
+      "\n\tHashState\022\013\n\007NO_HASH\020\000\022\010\n\004DONE\020\001\022\022\n\016FI" +
+      "LE_NOT_FOUND\020\002\022\035\n\031PATHNAME_RESOLUTION_ER" +
+      "ROR\020\003\022\020\n\014FILE_TOO_BIG\020\004\022\035\n\031EVENT_TYPE_NO" +
+      "T_CONFIGURED\020\005\022\031\n\025HASH_WAS_RATE_LIMITED\020" +
+      "\006\022\026\n\022UNKNOWN_HASH_ERROR\020\007*8\n\016GenerationT" +
+      "ype\022\013\n\007UNKNOWN\020\000\022\013\n\007RUNTIME\020\001\022\014\n\010SNAPSHO" +
+      "T\020\002*\220\001\n\023event_profile_state\022\016\n\nNO_PROFIL" +
+      "E\020\000\022\027\n\023PROFILE_AT_MAX_SIZE\020\001\022\024\n\020UNSTABLE" +
+      "_PROFILE\020\002\022\022\n\016STABLE_PROFILE\020\003\022\021\n\rAUTO_L" +
+      "EARNING\020\004\022\023\n\017WORKLOAD_WARMUP\020\005BU\n\022com.dd" +
+      ".cws.adv1.pbB\014SecDumpProtoP\000Z/github.com" +
+      "/DataDog/agent-payload/v5/cws/dumpsv1b\006p" +
+      "roto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -60024,7 +60776,7 @@ java.lang.String defaultValue) {
     internal_static_datadog_cws_dumpsv1_SecDump_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_datadog_cws_dumpsv1_SecDump_descriptor,
-        new java.lang.String[] { "Host", "Service", "Source", "Metadata", "Tags", "Tree", "Mounts", "SecurityContexts", "UnattributedActivity", "CapabilitiesMonitoring", });
+        new java.lang.String[] { "Host", "Service", "Source", "Metadata", "Tags", "Tree", "Mounts", "SecurityContexts", "UnattributedActivity", "CapabilitiesMonitoring", "Syscalls", });
     internal_static_datadog_cws_dumpsv1_Metadata_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_datadog_cws_dumpsv1_Metadata_fieldAccessorTable = new
@@ -60096,7 +60848,7 @@ java.lang.String defaultValue) {
     internal_static_datadog_cws_dumpsv1_ImageTagTimes_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_datadog_cws_dumpsv1_ImageTagTimes_descriptor,
-        new java.lang.String[] { "FirstSeen", "LastSeen", });
+        new java.lang.String[] { "FirstSeen", "LastSeen", "LastAnomalySent", });
     internal_static_datadog_cws_dumpsv1_NodeBase_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_datadog_cws_dumpsv1_NodeBase_fieldAccessorTable = new
@@ -60168,7 +60920,7 @@ java.lang.String defaultValue) {
     internal_static_datadog_cws_dumpsv1_DNSInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_datadog_cws_dumpsv1_DNSInfo_descriptor,
-        new java.lang.String[] { "Name", "Type", "Class_", "Size", "Count", "Response", });
+        new java.lang.String[] { "Name", "Type", "Class_", "Size", "Count", "Response", "NodeBase", });
     internal_static_datadog_cws_dumpsv1_DNSResponseInfo_descriptor =
       getDescriptor().getMessageTypes().get(21);
     internal_static_datadog_cws_dumpsv1_DNSResponseInfo_fieldAccessorTable = new
@@ -60228,7 +60980,7 @@ java.lang.String defaultValue) {
     internal_static_datadog_cws_dumpsv1_SocketNode_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_datadog_cws_dumpsv1_SocketNode_descriptor,
-        new java.lang.String[] { "Family", "Bind", "Connect", });
+        new java.lang.String[] { "Family", "Bind", "Connect", "NodeBase", });
     internal_static_datadog_cws_dumpsv1_BindNode_descriptor =
       getDescriptor().getMessageTypes().get(31);
     internal_static_datadog_cws_dumpsv1_BindNode_fieldAccessorTable = new
