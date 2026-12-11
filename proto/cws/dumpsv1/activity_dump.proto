@@ -21,6 +21,9 @@ message SecDump {
     repeated SecurityContextEntry security_contexts = 8;
     UnattributedActivity unattributed_activity = 9;
     bool capabilities_monitoring = 10;
+    // syscalls of the header of the workload profile carried by this dump (one image name x image tag): the syscall
+    // numbers observed in that profile. The list only grows, it isn't shrunk by the eviction of the tree nodes.
+    repeated uint32 syscalls = 11;
 }
 
 message Metadata {
@@ -128,11 +131,15 @@ message ProfileContext {
 message ImageTagTimes {
     uint64 first_seen = 1;
     uint64 last_seen  = 2;
+    // last time, in unix nanoseconds, an anomaly detection event was sent for this activity and this image tag. 0 if
+    // none was sent.
+    uint64 last_anomaly_sent = 3;
 }
 
 message NodeBase {
     map<string, ImageTagTimes> seen = 1;
-    // last time, in unix nanoseconds, an anomaly detection event was sent for this activity. 0 if none was sent.
+    // last time, in unix nanoseconds, an anomaly detection event was sent for this activity, for any image tag. 0 if
+    // none was sent. The value of each image tag is in seen.
     uint64 last_anomaly_sent = 2;
 }
 
@@ -267,6 +274,7 @@ message DNSInfo {
     uint32 count = 5;
 
     DNSResponseInfo response = 6;
+    NodeBase node_base = 7;
 }
 
 // DNSResponseInfo aggregates what the enclosing DNS question resolved to. Both
@@ -390,6 +398,7 @@ message SocketNode {
     string family = 1;
     repeated BindNode bind = 2;
     repeated ConnectNode connect = 3;
+    NodeBase node_base = 4;
 }
 
 message BindNode {

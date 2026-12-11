@@ -49,6 +49,26 @@ func (m *SecDump) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if len(m.Syscalls) > 0 {
+		var pksize2 int
+		for _, num := range m.Syscalls {
+			pksize2 += sov(uint64(num))
+		}
+		i -= pksize2
+		j1 := i
+		for _, num := range m.Syscalls {
+			for num >= 1<<7 {
+				dAtA[j1] = uint8(uint64(num)&0x7f | 0x80)
+				num >>= 7
+				j1++
+			}
+			dAtA[j1] = uint8(num)
+			j1++
+		}
+		i = encodeVarint(dAtA, i, uint64(pksize2))
+		i--
+		dAtA[i] = 0x5a
+	}
 	if m.CapabilitiesMonitoring {
 		i--
 		if m.CapabilitiesMonitoring {
@@ -898,6 +918,11 @@ func (m *ImageTagTimes) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	if m.unknownFields != nil {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
+	}
+	if m.LastAnomalySent != 0 {
+		i = encodeVarint(dAtA, i, uint64(m.LastAnomalySent))
+		i--
+		dAtA[i] = 0x18
 	}
 	if m.LastSeen != 0 {
 		i = encodeVarint(dAtA, i, uint64(m.LastSeen))
@@ -2025,6 +2050,16 @@ func (m *DNSInfo) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if m.NodeBase != nil {
+		size, err := m.NodeBase.MarshalToSizedBufferVT(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = encodeVarint(dAtA, i, uint64(size))
+		i--
+		dAtA[i] = 0x3a
+	}
 	if m.Response != nil {
 		size, err := m.Response.MarshalToSizedBufferVT(dAtA[:i])
 		if err != nil {
@@ -2862,6 +2897,16 @@ func (m *SocketNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if m.NodeBase != nil {
+		size, err := m.NodeBase.MarshalToSizedBufferVT(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = encodeVarint(dAtA, i, uint64(size))
+		i--
+		dAtA[i] = 0x22
+	}
 	if len(m.Connect) > 0 {
 		for iNdEx := len(m.Connect) - 1; iNdEx >= 0; iNdEx-- {
 			size, err := m.Connect[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
@@ -3468,11 +3513,13 @@ func (m *SecDump) ResetVT() {
 		mm.Reset()
 	}
 	f3 := m.SecurityContexts[:0]
+	f4 := m.Syscalls[:0]
 	m.Reset()
 	m.Tags = f0
 	m.Tree = f1
 	m.Mounts = f2
 	m.SecurityContexts = f3
+	m.Syscalls = f4
 }
 func (m *SecDump) ReturnToVTPool() {
 	if m != nil {
@@ -3681,6 +3728,13 @@ func (m *SecDump) SizeVT() (n int) {
 	}
 	if m.CapabilitiesMonitoring {
 		n += 2
+	}
+	if len(m.Syscalls) > 0 {
+		l = 0
+		for _, e := range m.Syscalls {
+			l += sov(uint64(e))
+		}
+		n += 1 + sov(uint64(l)) + l
 	}
 	n += len(m.unknownFields)
 	return n
@@ -3999,6 +4053,9 @@ func (m *ImageTagTimes) SizeVT() (n int) {
 	}
 	if m.LastSeen != 0 {
 		n += 1 + sov(uint64(m.LastSeen))
+	}
+	if m.LastAnomalySent != 0 {
+		n += 1 + sov(uint64(m.LastAnomalySent))
 	}
 	n += len(m.unknownFields)
 	return n
@@ -4500,6 +4557,10 @@ func (m *DNSInfo) SizeVT() (n int) {
 		l = m.Response.SizeVT()
 		n += 1 + l + sov(uint64(l))
 	}
+	if m.NodeBase != nil {
+		l = m.NodeBase.SizeVT()
+		n += 1 + l + sov(uint64(l))
+	}
 	n += len(m.unknownFields)
 	return n
 }
@@ -4858,6 +4919,10 @@ func (m *SocketNode) SizeVT() (n int) {
 			l = e.SizeVT()
 			n += 1 + l + sov(uint64(l))
 		}
+	}
+	if m.NodeBase != nil {
+		l = m.NodeBase.SizeVT()
+		n += 1 + l + sov(uint64(l))
 	}
 	n += len(m.unknownFields)
 	return n
@@ -5464,6 +5529,82 @@ func (m *SecDump) UnmarshalVT(dAtA []byte) error {
 				}
 			}
 			m.CapabilitiesMonitoring = bool(v != 0)
+		case 11:
+			if wireType == 0 {
+				var v uint32
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return ErrIntOverflow
+					}
+					if iNdEx >= l {
+						return io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					v |= uint32(b&0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				m.Syscalls = append(m.Syscalls, v)
+			} else if wireType == 2 {
+				var packedLen int
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return ErrIntOverflow
+					}
+					if iNdEx >= l {
+						return io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					packedLen |= int(b&0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				if packedLen < 0 {
+					return ErrInvalidLength
+				}
+				postIndex := iNdEx + packedLen
+				if postIndex < 0 {
+					return ErrInvalidLength
+				}
+				if postIndex > l {
+					return io.ErrUnexpectedEOF
+				}
+				var elementCount int
+				var count int
+				for _, integer := range dAtA[iNdEx:postIndex] {
+					if integer < 128 {
+						count++
+					}
+				}
+				elementCount = count
+				if elementCount != 0 && len(m.Syscalls) == 0 && cap(m.Syscalls) < elementCount {
+					m.Syscalls = make([]uint32, 0, elementCount)
+				}
+				for iNdEx < postIndex {
+					var v uint32
+					for shift := uint(0); ; shift += 7 {
+						if shift >= 64 {
+							return ErrIntOverflow
+						}
+						if iNdEx >= l {
+							return io.ErrUnexpectedEOF
+						}
+						b := dAtA[iNdEx]
+						iNdEx++
+						v |= uint32(b&0x7F) << shift
+						if b < 0x80 {
+							break
+						}
+					}
+					m.Syscalls = append(m.Syscalls, v)
+				}
+			} else {
+				return fmt.Errorf("proto: wrong wireType = %d for field Syscalls", wireType)
+			}
 		default:
 			iNdEx = preIndex
 			skippy, err := skip(dAtA[iNdEx:])
@@ -7639,6 +7780,25 @@ func (m *ImageTagTimes) UnmarshalVT(dAtA []byte) error {
 				b := dAtA[iNdEx]
 				iNdEx++
 				m.LastSeen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 3:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field LastAnomalySent", wireType)
+			}
+			m.LastAnomalySent = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.LastAnomalySent |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -11017,6 +11177,42 @@ func (m *DNSInfo) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			iNdEx = postIndex
+		case 7:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field NodeBase", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.NodeBase == nil {
+				m.NodeBase = &NodeBase{}
+			}
+			if err := m.NodeBase.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
 		default:
 			iNdEx = preIndex
 			skippy, err := skip(dAtA[iNdEx:])
@@ -13382,6 +13578,42 @@ func (m *SocketNode) UnmarshalVT(dAtA []byte) error {
 			}
 			m.Connect = append(m.Connect, &ConnectNode{})
 			if err := m.Connect[len(m.Connect)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		case 4:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field NodeBase", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.NodeBase == nil {
+				m.NodeBase = &NodeBase{}
+			}
+			if err := m.NodeBase.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
 			iNdEx = postIndex
