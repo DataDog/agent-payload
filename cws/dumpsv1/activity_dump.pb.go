@@ -2236,7 +2236,9 @@ type DNSInfo struct {
 	Size     uint32           `protobuf:"varint,4,opt,name=size,proto3" json:"size,omitempty"`
 	Count    uint32           `protobuf:"varint,5,opt,name=count,proto3" json:"count,omitempty"`
 	Response *DNSResponseInfo `protobuf:"bytes,6,opt,name=response,proto3" json:"response,omitempty"`
-	NodeBase *NodeBase        `protobuf:"bytes,7,opt,name=node_base,json=nodeBase,proto3" json:"node_base,omitempty"`
+	// node_base holds the seen and last anomaly sent of this request type (one node per qtype of a domain name).
+	// Dumps written before this field leave it empty: readers then use the node_base of the DNS node.
+	NodeBase *NodeBase `protobuf:"bytes,7,opt,name=node_base,json=nodeBase,proto3" json:"node_base,omitempty"`
 }
 
 func (x *DNSInfo) Reset() {
@@ -3195,10 +3197,12 @@ type SocketNode struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Family   string         `protobuf:"bytes,1,opt,name=family,proto3" json:"family,omitempty"`
-	Bind     []*BindNode    `protobuf:"bytes,2,rep,name=bind,proto3" json:"bind,omitempty"`
-	Connect  []*ConnectNode `protobuf:"bytes,3,rep,name=connect,proto3" json:"connect,omitempty"`
-	NodeBase *NodeBase      `protobuf:"bytes,4,opt,name=node_base,json=nodeBase,proto3" json:"node_base,omitempty"`
+	Family  string         `protobuf:"bytes,1,opt,name=family,proto3" json:"family,omitempty"`
+	Bind    []*BindNode    `protobuf:"bytes,2,rep,name=bind,proto3" json:"bind,omitempty"`
+	Connect []*ConnectNode `protobuf:"bytes,3,rep,name=connect,proto3" json:"connect,omitempty"`
+	// node_base holds the seen and last anomaly sent of the socket (one node per address family).
+	// Dumps written before this field leave it empty: readers then rebuild it from the bind and connect nodes.
+	NodeBase *NodeBase `protobuf:"bytes,4,opt,name=node_base,json=nodeBase,proto3" json:"node_base,omitempty"`
 }
 
 func (x *SocketNode) Reset() {

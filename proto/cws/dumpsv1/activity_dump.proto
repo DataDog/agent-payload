@@ -274,6 +274,8 @@ message DNSInfo {
     uint32 count = 5;
 
     DNSResponseInfo response = 6;
+    // node_base holds the seen and last anomaly sent of this request type (one node per qtype of a domain name).
+    // Dumps written before this field leave it empty: readers then use the node_base of the DNS node.
     NodeBase node_base = 7;
 }
 
@@ -398,6 +400,8 @@ message SocketNode {
     string family = 1;
     repeated BindNode bind = 2;
     repeated ConnectNode connect = 3;
+    // node_base holds the seen and last anomaly sent of the socket (one node per address family).
+    // Dumps written before this field leave it empty: readers then rebuild it from the bind and connect nodes.
     NodeBase node_base = 4;
 }
 
