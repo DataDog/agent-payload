@@ -261,9 +261,10 @@ message OpenNode {
 message DNSNode {
     repeated MatchedRule matched_rules = 2;
     repeated string image_tags = 3 [deprecated = true];
-    // node_base is no longer written: a DNS node only groups its requests, which hold the seen and last anomaly sent
-    // in their own node_base. Dumps written before the node_base of the requests still carry it.
-    NodeBase node_base  = 4;
+    // A DNS node only groups its requests, which hold the seen and last anomaly sent in their own node_base: it has
+    // no node_base of its own.
+    reserved 4;
+    reserved "node_base";
 
     repeated DNSInfo requests = 1;
 }
