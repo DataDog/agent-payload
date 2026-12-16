@@ -261,6 +261,8 @@ message OpenNode {
 message DNSNode {
     repeated MatchedRule matched_rules = 2;
     repeated string image_tags = 3 [deprecated = true];
+    // node_base is no longer written: a DNS node only groups its requests, which hold the seen and last anomaly sent
+    // in their own node_base. Dumps written before the node_base of the requests still carry it.
     NodeBase node_base  = 4;
 
     repeated DNSInfo requests = 1;
@@ -400,9 +402,8 @@ message SocketNode {
     string family = 1;
     repeated BindNode bind = 2;
     repeated ConnectNode connect = 3;
-    // node_base holds the seen and last anomaly sent of the socket (one node per address family).
-    // Dumps written before this field leave it empty: readers then rebuild it from the bind and connect nodes.
-    NodeBase node_base = 4;
+    // A socket node only groups its bind and connect nodes, which hold the seen and last anomaly sent: it has no
+    // node_base of its own.
 }
 
 message BindNode {
