@@ -9164,6 +9164,14 @@ func (x *ManifestBuilder) AddExtraAttributes(cb func(w *Manifest_ExtraAttributes
 	x.writer.Write(x.scratch)
 	x.writer.Write(x.buf.Bytes())
 }
+func (x *ManifestBuilder) SetIsMetadata(v bool) {
+	if !v {
+		return
+	}
+	x.scratch = protowire.AppendVarint(x.scratch[:0], 0x70)
+	x.scratch = protowire.AppendVarint(x.scratch, 1)
+	x.writer.Write(x.scratch)
+}
 
 type Manifest_ExtraAttributesEntryBuilder struct {
 	writer  io.Writer
