@@ -144,15 +144,11 @@ message NodeBase {
 }
 
 message SecurityProfile {
-    reserved 1;
-    reserved "status";
-    reserved 2;
-    reserved "version";
+    uint32 status = 1 [deprecated = true];
+    string version = 2 [deprecated = true];
     Metadata metadata = 3;
-    reserved 4;
-    reserved "tags";
-    reserved 5;
-    reserved "syscalls";
+    repeated string tags = 4 [deprecated = true];
+    repeated uint32 syscalls = 5 [deprecated = true];
     repeated ProcessActivityNode tree = 6;
     map<string, ProfileContext> profile_contexts = 7;
     ProfileSelector selector = 8;
@@ -183,10 +179,8 @@ message ProcessActivityNode {
     repeated FileActivityNode files = 4;
     repeated DNSNode dns_names = 5;
     repeated SocketNode sockets = 6;
-    reserved 7;
-    reserved "syscalls";
-    reserved 10;
-    reserved "image_tags";
+    repeated uint32 syscalls = 7 [deprecated = true];
+    repeated string image_tags = 10 [deprecated = true];
     NodeBase node_base = 14;
     repeated IMDSNode imds_events = 11;
     repeated SyscallNode syscall_nodes = 12;
@@ -212,18 +206,15 @@ message ProcessInfo {
     uint32 pid = 1;
     uint32 tid = 2;
     uint32 ppid = 3;
-    reserved 4;
-    reserved "cookie";
+    uint32 cookie = 4 [deprecated = true];
     bool is_thread = 5;
 
     FileInfo file = 6;
 
     string container_id = 7;
 
-    reserved 8;
-    reserved "span_id";
-    reserved 9;
-    reserved "trace_id";
+    uint64 span_id = 8 [deprecated = true];
+    uint64 trace_id = 9 [deprecated = true];
 
     string tty = 10;
     string comm = 11;
@@ -246,8 +237,7 @@ message ProcessInfo {
 
 message FileActivityNode {
     repeated MatchedRule matched_rules = 9;
-    reserved 10;
-    reserved "image_tags";
+    repeated string image_tags = 10 [deprecated = true];
     NodeBase node_base = 11;
 
     string name = 1;
@@ -270,12 +260,10 @@ message OpenNode {
 
 message DNSNode {
     repeated MatchedRule matched_rules = 2;
-    reserved 3;
-    reserved "image_tags";
-    // A DNS node only groups its requests, which hold the seen and last anomaly sent in their own node_base: it has
-    // no node_base of its own.
-    reserved 4;
-    reserved "node_base";
+    repeated string image_tags = 3 [deprecated = true];
+    // node_base is no longer written: a DNS node only groups its requests, which hold the seen and last anomaly sent
+    // in their own node_base (DNSInfo.node_base).
+    NodeBase node_base = 4 [deprecated = true];
 
     repeated DNSInfo requests = 1;
 }
@@ -289,7 +277,7 @@ message DNSInfo {
 
     DNSResponseInfo response = 6;
     // node_base holds the seen and last anomaly sent of this request type: a DNS node holds one request per qtype of
-    // its domain name, and carries no node_base of its own, as its seen is the union of the seen of its requests.
+    // its domain name, and its seen is the union of the seen of its requests.
     NodeBase node_base = 7;
 }
 
@@ -302,8 +290,7 @@ message DNSResponseInfo {
 }
 
 message SyscallNode {
-    reserved 1;
-    reserved "image_tags";
+    repeated string image_tags = 1 [deprecated = true];
     NodeBase node_base = 3;
 
     int32 syscall = 2;
@@ -320,8 +307,7 @@ message CapabilityNode {
 
 message IMDSNode {
     repeated MatchedRule matched_rules = 1;
-    reserved 2;
-    reserved "image_tags";
+    repeated string image_tags = 2 [deprecated = true];
     NodeBase node_base = 4;
 
     IMDSEvent event = 3;
@@ -422,8 +408,7 @@ message SocketNode {
 
 message BindNode {
     repeated MatchedRule matched_rules = 3;
-    reserved 4;
-    reserved "image_tags";
+    repeated string image_tags = 4 [deprecated = true];
     NodeBase node_base =6;
     
 
@@ -452,8 +437,7 @@ message NetworkDeviceNode {
 }
 
 message FlowNode {
-    reserved 1;
-    reserved "image_tags";
+    repeated string image_tags = 1 [deprecated = true];
     NodeBase node_base = 8;
     
 

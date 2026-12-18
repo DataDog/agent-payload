@@ -1115,6 +1115,35 @@ func (m *SecurityProfile) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 			dAtA[i] = 0x32
 		}
 	}
+	if len(m.Syscalls) > 0 {
+		var pksize2 int
+		for _, num := range m.Syscalls {
+			pksize2 += sov(uint64(num))
+		}
+		i -= pksize2
+		j1 := i
+		for _, num := range m.Syscalls {
+			for num >= 1<<7 {
+				dAtA[j1] = uint8(uint64(num)&0x7f | 0x80)
+				num >>= 7
+				j1++
+			}
+			dAtA[j1] = uint8(num)
+			j1++
+		}
+		i = encodeVarint(dAtA, i, uint64(pksize2))
+		i--
+		dAtA[i] = 0x2a
+	}
+	if len(m.Tags) > 0 {
+		for iNdEx := len(m.Tags) - 1; iNdEx >= 0; iNdEx-- {
+			i -= len(m.Tags[iNdEx])
+			copy(dAtA[i:], m.Tags[iNdEx])
+			i = encodeVarint(dAtA, i, uint64(len(m.Tags[iNdEx])))
+			i--
+			dAtA[i] = 0x22
+		}
+	}
 	if m.Metadata != nil {
 		size, err := m.Metadata.MarshalToSizedBufferVT(dAtA[:i])
 		if err != nil {
@@ -1124,6 +1153,18 @@ func (m *SecurityProfile) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i = encodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x1a
+	}
+	if len(m.Version) > 0 {
+		i -= len(m.Version)
+		copy(dAtA[i:], m.Version)
+		i = encodeVarint(dAtA, i, uint64(len(m.Version)))
+		i--
+		dAtA[i] = 0x12
+	}
+	if m.Status != 0 {
+		i = encodeVarint(dAtA, i, uint64(m.Status))
+		i--
+		dAtA[i] = 0x8
 	}
 	return len(dAtA) - i, nil
 }
@@ -1295,6 +1336,15 @@ func (m *ProcessActivityNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 			dAtA[i] = 0x5a
 		}
 	}
+	if len(m.ImageTags) > 0 {
+		for iNdEx := len(m.ImageTags) - 1; iNdEx >= 0; iNdEx-- {
+			i -= len(m.ImageTags[iNdEx])
+			copy(dAtA[i:], m.ImageTags[iNdEx])
+			i = encodeVarint(dAtA, i, uint64(len(m.ImageTags[iNdEx])))
+			i--
+			dAtA[i] = 0x52
+		}
+	}
 	if len(m.MatchedRules) > 0 {
 		for iNdEx := len(m.MatchedRules) - 1; iNdEx >= 0; iNdEx-- {
 			size, err := m.MatchedRules[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
@@ -1311,6 +1361,26 @@ func (m *ProcessActivityNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i = encodeVarint(dAtA, i, uint64(m.GenerationType))
 		i--
 		dAtA[i] = 0x40
+	}
+	if len(m.Syscalls) > 0 {
+		var pksize2 int
+		for _, num := range m.Syscalls {
+			pksize2 += sov(uint64(num))
+		}
+		i -= pksize2
+		j1 := i
+		for _, num := range m.Syscalls {
+			for num >= 1<<7 {
+				dAtA[j1] = uint8(uint64(num)&0x7f | 0x80)
+				num >>= 7
+				j1++
+			}
+			dAtA[j1] = uint8(num)
+			j1++
+		}
+		i = encodeVarint(dAtA, i, uint64(pksize2))
+		i--
+		dAtA[i] = 0x3a
 	}
 	if len(m.Sockets) > 0 {
 		for iNdEx := len(m.Sockets) - 1; iNdEx >= 0; iNdEx-- {
@@ -1643,6 +1713,16 @@ func (m *ProcessInfo) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i--
 		dAtA[i] = 0x52
 	}
+	if m.TraceId != 0 {
+		i = encodeVarint(dAtA, i, uint64(m.TraceId))
+		i--
+		dAtA[i] = 0x48
+	}
+	if m.SpanId != 0 {
+		i = encodeVarint(dAtA, i, uint64(m.SpanId))
+		i--
+		dAtA[i] = 0x40
+	}
 	if len(m.ContainerId) > 0 {
 		i -= len(m.ContainerId)
 		copy(dAtA[i:], m.ContainerId)
@@ -1669,6 +1749,11 @@ func (m *ProcessInfo) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		}
 		i--
 		dAtA[i] = 0x28
+	}
+	if m.Cookie != 0 {
+		i = encodeVarint(dAtA, i, uint64(m.Cookie))
+		i--
+		dAtA[i] = 0x20
 	}
 	if m.Ppid != 0 {
 		i = encodeVarint(dAtA, i, uint64(m.Ppid))
@@ -1727,6 +1812,15 @@ func (m *FileActivityNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i = encodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x5a
+	}
+	if len(m.ImageTags) > 0 {
+		for iNdEx := len(m.ImageTags) - 1; iNdEx >= 0; iNdEx-- {
+			i -= len(m.ImageTags[iNdEx])
+			copy(dAtA[i:], m.ImageTags[iNdEx])
+			i = encodeVarint(dAtA, i, uint64(len(m.ImageTags[iNdEx])))
+			i--
+			dAtA[i] = 0x52
+		}
 	}
 	if len(m.MatchedRules) > 0 {
 		for iNdEx := len(m.MatchedRules) - 1; iNdEx >= 0; iNdEx-- {
@@ -1879,6 +1973,25 @@ func (m *DNSNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	if m.unknownFields != nil {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
+	}
+	if m.NodeBase != nil {
+		size, err := m.NodeBase.MarshalToSizedBufferVT(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = encodeVarint(dAtA, i, uint64(size))
+		i--
+		dAtA[i] = 0x22
+	}
+	if len(m.ImageTags) > 0 {
+		for iNdEx := len(m.ImageTags) - 1; iNdEx >= 0; iNdEx-- {
+			i -= len(m.ImageTags[iNdEx])
+			copy(dAtA[i:], m.ImageTags[iNdEx])
+			i = encodeVarint(dAtA, i, uint64(len(m.ImageTags[iNdEx])))
+			i--
+			dAtA[i] = 0x1a
+		}
 	}
 	if len(m.MatchedRules) > 0 {
 		for iNdEx := len(m.MatchedRules) - 1; iNdEx >= 0; iNdEx-- {
@@ -2083,6 +2196,15 @@ func (m *SyscallNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i--
 		dAtA[i] = 0x10
 	}
+	if len(m.ImageTags) > 0 {
+		for iNdEx := len(m.ImageTags) - 1; iNdEx >= 0; iNdEx-- {
+			i -= len(m.ImageTags[iNdEx])
+			copy(dAtA[i:], m.ImageTags[iNdEx])
+			i = encodeVarint(dAtA, i, uint64(len(m.ImageTags[iNdEx])))
+			i--
+			dAtA[i] = 0xa
+		}
+	}
 	return len(dAtA) - i, nil
 }
 
@@ -2213,6 +2335,15 @@ func (m *IMDSNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i = encodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x1a
+	}
+	if len(m.ImageTags) > 0 {
+		for iNdEx := len(m.ImageTags) - 1; iNdEx >= 0; iNdEx-- {
+			i -= len(m.ImageTags[iNdEx])
+			copy(dAtA[i:], m.ImageTags[iNdEx])
+			i = encodeVarint(dAtA, i, uint64(len(m.ImageTags[iNdEx])))
+			i--
+			dAtA[i] = 0x12
+		}
 	}
 	if len(m.MatchedRules) > 0 {
 		for iNdEx := len(m.MatchedRules) - 1; iNdEx >= 0; iNdEx-- {
@@ -2845,6 +2976,15 @@ func (m *BindNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i--
 		dAtA[i] = 0x28
 	}
+	if len(m.ImageTags) > 0 {
+		for iNdEx := len(m.ImageTags) - 1; iNdEx >= 0; iNdEx-- {
+			i -= len(m.ImageTags[iNdEx])
+			copy(dAtA[i:], m.ImageTags[iNdEx])
+			i = encodeVarint(dAtA, i, uint64(len(m.ImageTags[iNdEx])))
+			i--
+			dAtA[i] = 0x22
+		}
+	}
 	if len(m.MatchedRules) > 0 {
 		for iNdEx := len(m.MatchedRules) - 1; iNdEx >= 0; iNdEx-- {
 			size, err := m.MatchedRules[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
@@ -3107,6 +3247,15 @@ func (m *FlowNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i = encodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x12
+	}
+	if len(m.ImageTags) > 0 {
+		for iNdEx := len(m.ImageTags) - 1; iNdEx >= 0; iNdEx-- {
+			i -= len(m.ImageTags[iNdEx])
+			copy(dAtA[i:], m.ImageTags[iNdEx])
+			i = encodeVarint(dAtA, i, uint64(len(m.ImageTags[iNdEx])))
+			i--
+			dAtA[i] = 0xa
+		}
 	}
 	return len(dAtA) - i, nil
 }
@@ -3396,36 +3545,40 @@ func (m *ProcessActivityNode) ResetVT() {
 		mm.Reset()
 	}
 	f3 := m.Sockets[:0]
+	f4 := m.Syscalls[:0]
 	for _, mm := range m.MatchedRules {
 		mm.Reset()
 	}
-	f4 := m.MatchedRules[:0]
+	f5 := m.MatchedRules[:0]
+	f6 := m.ImageTags[:0]
 	for _, mm := range m.ImdsEvents {
 		mm.Reset()
 	}
-	f5 := m.ImdsEvents[:0]
+	f7 := m.ImdsEvents[:0]
 	for _, mm := range m.SyscallNodes {
 		mm.Reset()
 	}
-	f6 := m.SyscallNodes[:0]
+	f8 := m.SyscallNodes[:0]
 	for _, mm := range m.NetworkDevices {
 		mm.Reset()
 	}
-	f7 := m.NetworkDevices[:0]
+	f9 := m.NetworkDevices[:0]
 	for _, mm := range m.CapabilityNodes {
 		mm.Reset()
 	}
-	f8 := m.CapabilityNodes[:0]
+	f10 := m.CapabilityNodes[:0]
 	m.Reset()
 	m.Children = f0
 	m.Files = f1
 	m.DnsNames = f2
 	m.Sockets = f3
-	m.MatchedRules = f4
-	m.ImdsEvents = f5
-	m.SyscallNodes = f6
-	m.NetworkDevices = f7
-	m.CapabilityNodes = f8
+	m.Syscalls = f4
+	m.MatchedRules = f5
+	m.ImageTags = f6
+	m.ImdsEvents = f7
+	m.SyscallNodes = f8
+	m.NetworkDevices = f9
+	m.CapabilityNodes = f10
 }
 func (m *ProcessActivityNode) ReturnToVTPool() {
 	if m != nil {
@@ -3477,9 +3630,11 @@ func (m *FileActivityNode) ResetVT() {
 		mm.Reset()
 	}
 	f1 := m.MatchedRules[:0]
+	f2 := m.ImageTags[:0]
 	m.Reset()
 	m.Children = f0
 	m.MatchedRules = f1
+	m.ImageTags = f2
 }
 func (m *FileActivityNode) ReturnToVTPool() {
 	if m != nil {
@@ -3928,9 +4083,29 @@ func (m *SecurityProfile) SizeVT() (n int) {
 	}
 	var l int
 	_ = l
+	if m.Status != 0 {
+		n += 1 + sov(uint64(m.Status))
+	}
+	l = len(m.Version)
+	if l > 0 {
+		n += 1 + l + sov(uint64(l))
+	}
 	if m.Metadata != nil {
 		l = m.Metadata.SizeVT()
 		n += 1 + l + sov(uint64(l))
+	}
+	if len(m.Tags) > 0 {
+		for _, s := range m.Tags {
+			l = len(s)
+			n += 1 + l + sov(uint64(l))
+		}
+	}
+	if len(m.Syscalls) > 0 {
+		l = 0
+		for _, e := range m.Syscalls {
+			l += sov(uint64(e))
+		}
+		n += 1 + sov(uint64(l)) + l
 	}
 	if len(m.Tree) > 0 {
 		for _, e := range m.Tree {
@@ -4044,12 +4219,25 @@ func (m *ProcessActivityNode) SizeVT() (n int) {
 			n += 1 + l + sov(uint64(l))
 		}
 	}
+	if len(m.Syscalls) > 0 {
+		l = 0
+		for _, e := range m.Syscalls {
+			l += sov(uint64(e))
+		}
+		n += 1 + sov(uint64(l)) + l
+	}
 	if m.GenerationType != 0 {
 		n += 1 + sov(uint64(m.GenerationType))
 	}
 	if len(m.MatchedRules) > 0 {
 		for _, e := range m.MatchedRules {
 			l = e.SizeVT()
+			n += 1 + l + sov(uint64(l))
+		}
+	}
+	if len(m.ImageTags) > 0 {
+		for _, s := range m.ImageTags {
+			l = len(s)
 			n += 1 + l + sov(uint64(l))
 		}
 	}
@@ -4156,6 +4344,9 @@ func (m *ProcessInfo) SizeVT() (n int) {
 	if m.Ppid != 0 {
 		n += 1 + sov(uint64(m.Ppid))
 	}
+	if m.Cookie != 0 {
+		n += 1 + sov(uint64(m.Cookie))
+	}
 	if m.IsThread {
 		n += 2
 	}
@@ -4166,6 +4357,12 @@ func (m *ProcessInfo) SizeVT() (n int) {
 	l = len(m.ContainerId)
 	if l > 0 {
 		n += 1 + l + sov(uint64(l))
+	}
+	if m.SpanId != 0 {
+		n += 1 + sov(uint64(m.SpanId))
+	}
+	if m.TraceId != 0 {
+		n += 1 + sov(uint64(m.TraceId))
 	}
 	l = len(m.Tty)
 	if l > 0 {
@@ -4259,6 +4456,12 @@ func (m *FileActivityNode) SizeVT() (n int) {
 			n += 1 + l + sov(uint64(l))
 		}
 	}
+	if len(m.ImageTags) > 0 {
+		for _, s := range m.ImageTags {
+			l = len(s)
+			n += 1 + l + sov(uint64(l))
+		}
+	}
 	if m.NodeBase != nil {
 		l = m.NodeBase.SizeVT()
 		n += 1 + l + sov(uint64(l))
@@ -4303,6 +4506,16 @@ func (m *DNSNode) SizeVT() (n int) {
 			l = e.SizeVT()
 			n += 1 + l + sov(uint64(l))
 		}
+	}
+	if len(m.ImageTags) > 0 {
+		for _, s := range m.ImageTags {
+			l = len(s)
+			n += 1 + l + sov(uint64(l))
+		}
+	}
+	if m.NodeBase != nil {
+		l = m.NodeBase.SizeVT()
+		n += 1 + l + sov(uint64(l))
 	}
 	n += len(m.unknownFields)
 	return n
@@ -4370,6 +4583,12 @@ func (m *SyscallNode) SizeVT() (n int) {
 	}
 	var l int
 	_ = l
+	if len(m.ImageTags) > 0 {
+		for _, s := range m.ImageTags {
+			l = len(s)
+			n += 1 + l + sov(uint64(l))
+		}
+	}
 	if m.Syscall != 0 {
 		n += 1 + sov(uint64(m.Syscall))
 	}
@@ -4416,6 +4635,12 @@ func (m *IMDSNode) SizeVT() (n int) {
 	if len(m.MatchedRules) > 0 {
 		for _, e := range m.MatchedRules {
 			l = e.SizeVT()
+			n += 1 + l + sov(uint64(l))
+		}
+	}
+	if len(m.ImageTags) > 0 {
+		for _, s := range m.ImageTags {
+			l = len(s)
 			n += 1 + l + sov(uint64(l))
 		}
 	}
@@ -4708,6 +4933,12 @@ func (m *BindNode) SizeVT() (n int) {
 			n += 1 + l + sov(uint64(l))
 		}
 	}
+	if len(m.ImageTags) > 0 {
+		for _, s := range m.ImageTags {
+			l = len(s)
+			n += 1 + l + sov(uint64(l))
+		}
+	}
 	if m.Protocol != 0 {
 		n += 1 + sov(uint64(m.Protocol))
 	}
@@ -4787,6 +5018,12 @@ func (m *FlowNode) SizeVT() (n int) {
 	}
 	var l int
 	_ = l
+	if len(m.ImageTags) > 0 {
+		for _, s := range m.ImageTags {
+			l = len(s)
+			n += 1 + l + sov(uint64(l))
+		}
+	}
 	if m.Source != nil {
 		l = m.Source.SizeVT()
 		n += 1 + l + sov(uint64(l))
@@ -7802,6 +8039,57 @@ func (m *SecurityProfile) UnmarshalVT(dAtA []byte) error {
 			return fmt.Errorf("proto: SecurityProfile: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
+		case 1:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Status", wireType)
+			}
+			m.Status = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.Status |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 2:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Version", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Version = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
 		case 3:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Metadata", wireType)
@@ -7838,6 +8126,114 @@ func (m *SecurityProfile) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			iNdEx = postIndex
+		case 4:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Tags", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Tags = append(m.Tags, string(dAtA[iNdEx:postIndex]))
+			iNdEx = postIndex
+		case 5:
+			if wireType == 0 {
+				var v uint32
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return ErrIntOverflow
+					}
+					if iNdEx >= l {
+						return io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					v |= uint32(b&0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				m.Syscalls = append(m.Syscalls, v)
+			} else if wireType == 2 {
+				var packedLen int
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return ErrIntOverflow
+					}
+					if iNdEx >= l {
+						return io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					packedLen |= int(b&0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				if packedLen < 0 {
+					return ErrInvalidLength
+				}
+				postIndex := iNdEx + packedLen
+				if postIndex < 0 {
+					return ErrInvalidLength
+				}
+				if postIndex > l {
+					return io.ErrUnexpectedEOF
+				}
+				var elementCount int
+				var count int
+				for _, integer := range dAtA[iNdEx:postIndex] {
+					if integer < 128 {
+						count++
+					}
+				}
+				elementCount = count
+				if elementCount != 0 && len(m.Syscalls) == 0 {
+					m.Syscalls = make([]uint32, 0, elementCount)
+				}
+				for iNdEx < postIndex {
+					var v uint32
+					for shift := uint(0); ; shift += 7 {
+						if shift >= 64 {
+							return ErrIntOverflow
+						}
+						if iNdEx >= l {
+							return io.ErrUnexpectedEOF
+						}
+						b := dAtA[iNdEx]
+						iNdEx++
+						v |= uint32(b&0x7F) << shift
+						if b < 0x80 {
+							break
+						}
+					}
+					m.Syscalls = append(m.Syscalls, v)
+				}
+			} else {
+				return fmt.Errorf("proto: wrong wireType = %d for field Syscalls", wireType)
+			}
 		case 6:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Tree", wireType)
@@ -8634,6 +9030,82 @@ func (m *ProcessActivityNode) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			iNdEx = postIndex
+		case 7:
+			if wireType == 0 {
+				var v uint32
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return ErrIntOverflow
+					}
+					if iNdEx >= l {
+						return io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					v |= uint32(b&0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				m.Syscalls = append(m.Syscalls, v)
+			} else if wireType == 2 {
+				var packedLen int
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return ErrIntOverflow
+					}
+					if iNdEx >= l {
+						return io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					packedLen |= int(b&0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				if packedLen < 0 {
+					return ErrInvalidLength
+				}
+				postIndex := iNdEx + packedLen
+				if postIndex < 0 {
+					return ErrInvalidLength
+				}
+				if postIndex > l {
+					return io.ErrUnexpectedEOF
+				}
+				var elementCount int
+				var count int
+				for _, integer := range dAtA[iNdEx:postIndex] {
+					if integer < 128 {
+						count++
+					}
+				}
+				elementCount = count
+				if elementCount != 0 && len(m.Syscalls) == 0 && cap(m.Syscalls) < elementCount {
+					m.Syscalls = make([]uint32, 0, elementCount)
+				}
+				for iNdEx < postIndex {
+					var v uint32
+					for shift := uint(0); ; shift += 7 {
+						if shift >= 64 {
+							return ErrIntOverflow
+						}
+						if iNdEx >= l {
+							return io.ErrUnexpectedEOF
+						}
+						b := dAtA[iNdEx]
+						iNdEx++
+						v |= uint32(b&0x7F) << shift
+						if b < 0x80 {
+							break
+						}
+					}
+					m.Syscalls = append(m.Syscalls, v)
+				}
+			} else {
+				return fmt.Errorf("proto: wrong wireType = %d for field Syscalls", wireType)
+			}
 		case 8:
 			if wireType != 0 {
 				return fmt.Errorf("proto: wrong wireType = %d for field GenerationType", wireType)
@@ -8693,6 +9165,38 @@ func (m *ProcessActivityNode) UnmarshalVT(dAtA []byte) error {
 			if err := m.MatchedRules[len(m.MatchedRules)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
+			iNdEx = postIndex
+		case 10:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ImageTags", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.ImageTags = append(m.ImageTags, string(dAtA[iNdEx:postIndex]))
 			iNdEx = postIndex
 		case 11:
 			if wireType != 2 {
@@ -9327,6 +9831,25 @@ func (m *ProcessInfo) UnmarshalVT(dAtA []byte) error {
 					break
 				}
 			}
+		case 4:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Cookie", wireType)
+			}
+			m.Cookie = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.Cookie |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
 		case 5:
 			if wireType != 0 {
 				return fmt.Errorf("proto: wrong wireType = %d for field IsThread", wireType)
@@ -9415,6 +9938,44 @@ func (m *ProcessInfo) UnmarshalVT(dAtA []byte) error {
 			}
 			m.ContainerId = string(dAtA[iNdEx:postIndex])
 			iNdEx = postIndex
+		case 8:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field SpanId", wireType)
+			}
+			m.SpanId = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.SpanId |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 9:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field TraceId", wireType)
+			}
+			m.TraceId = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.TraceId |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
 		case 10:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Tty", wireType)
@@ -10042,6 +10603,38 @@ func (m *FileActivityNode) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			iNdEx = postIndex
+		case 10:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ImageTags", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.ImageTags = append(m.ImageTags, string(dAtA[iNdEx:postIndex]))
+			iNdEx = postIndex
 		case 11:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field NodeBase", wireType)
@@ -10304,6 +10897,74 @@ func (m *DNSNode) UnmarshalVT(dAtA []byte) error {
 			}
 			m.MatchedRules = append(m.MatchedRules, &MatchedRule{})
 			if err := m.MatchedRules[len(m.MatchedRules)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		case 3:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ImageTags", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.ImageTags = append(m.ImageTags, string(dAtA[iNdEx:postIndex]))
+			iNdEx = postIndex
+		case 4:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field NodeBase", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.NodeBase == nil {
+				m.NodeBase = &NodeBase{}
+			}
+			if err := m.NodeBase.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
 			iNdEx = postIndex
@@ -10704,6 +11365,38 @@ func (m *SyscallNode) UnmarshalVT(dAtA []byte) error {
 			return fmt.Errorf("proto: SyscallNode: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ImageTags", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.ImageTags = append(m.ImageTags, string(dAtA[iNdEx:postIndex]))
+			iNdEx = postIndex
 		case 2:
 			if wireType != 0 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Syscall", wireType)
@@ -11009,6 +11702,38 @@ func (m *IMDSNode) UnmarshalVT(dAtA []byte) error {
 			if err := m.MatchedRules[len(m.MatchedRules)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
+			iNdEx = postIndex
+		case 2:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ImageTags", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.ImageTags = append(m.ImageTags, string(dAtA[iNdEx:postIndex]))
 			iNdEx = postIndex
 		case 3:
 			if wireType != 2 {
@@ -12978,6 +13703,38 @@ func (m *BindNode) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			iNdEx = postIndex
+		case 4:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ImageTags", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.ImageTags = append(m.ImageTags, string(dAtA[iNdEx:postIndex]))
+			iNdEx = postIndex
 		case 5:
 			if wireType != 0 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Protocol", wireType)
@@ -13464,6 +14221,38 @@ func (m *FlowNode) UnmarshalVT(dAtA []byte) error {
 			return fmt.Errorf("proto: FlowNode: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ImageTags", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.ImageTags = append(m.ImageTags, string(dAtA[iNdEx:postIndex]))
+			iNdEx = postIndex
 		case 2:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Source", wireType)
