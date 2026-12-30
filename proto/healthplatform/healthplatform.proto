@@ -47,7 +47,7 @@ message Issue {
     // Source is the sub-agent or product that reported the issue
     // (e.g., "logs", "apm", "error-tracking", "network-monitoring")
     string source = 9;
-    // Extra is optional complementary structured information
+    // Extra is being replaced by details but is still sent unchanged during the migration
     google.protobuf.Struct extra = 10;
     // Remediation provides steps to fix the issue
     Remediation remediation = 11;
@@ -57,6 +57,67 @@ message Issue {
     PersistedIssue persisted_issue = 13;
     // IssueType snake_case version of issue name
     string issue_type = 14;
+    // Impact describes how the issue affects the user
+    string impact = 16;
+    // Details provides additional information specific to the issue
+    oneof details {
+        // AutodiscoveryError describes an invalid annotation or template
+        AutodiscoveryError autodiscovery_error = 17;
+        // SocketAccess describes a failure to access one or more sockets
+        SocketAccess socket_access = 18;
+        // InvalidConfig describes validation failures in a configuration file
+        InvalidConfig invalid_config = 19;
+        // UntypedDetails holds extra without impact, deployment_id or cluster_id for issues without a typed case
+        google.protobuf.Struct untyped_details = 20;
+    }
+}
+
+// AutodiscoveryError represents an error processing an Autodiscovery annotation or template
+message AutodiscoveryError {
+    // EntityName identifies the entity being configured
+    string entity_name = 1;
+    // ErrorMessage describes the Autodiscovery failure
+    string error_message = 2;
+    // ErrorSource identifies the source of the error, when known
+    string error_source = 3;
+}
+
+// SocketAccess represents a socket access failure
+message SocketAccess {
+    // Paths lists the socket paths the Agent tried to access
+    repeated string paths = 1;
+    // OS is the operating system of the reporting host
+    string os = 2;
+    // Integration is the affected integration, if any
+    string integration = 3;
+    // Error describes the socket access failure
+    string error = 4;
+}
+
+// InvalidConfig represents validation failures in an Agent or system-probe configuration
+message InvalidConfig {
+    // ConfigPath is the path to the configuration file
+    string config_path = 1;
+    // Violations lists the validation errors found in the file
+    repeated ConfigViolation violations = 2;
+}
+
+// ConfigViolation represents a single configuration validation error
+message ConfigViolation {
+    // Path identifies the invalid setting within the configuration
+    string path = 1;
+    // Message describes the validation error
+    string message = 2;
+    // ActualType is the type of the configured value
+    string actual_type = 3;
+    // ExpectedTypes lists the allowed types for the setting
+    repeated string expected_types = 4;
+    // DefaultStatus indicates whether a default value is available
+    string default_status = 5;
+    // DefaultValue is the default for the setting, when known
+    google.protobuf.Value default_value = 6;
+    // Reverted indicates whether the setting was reset to its default
+    bool reverted = 7;
 }
 
 // Remediation represents remediation steps for an issue
@@ -109,6 +170,10 @@ message HostInfo {
     // ResourceID is the identifier for resource_type: the hostname, the
     // Kubernetes cluster id, or the DaemonSet UID, respectively.
     string resource_id = 5;
+    // DeploymentID is the DaemonSet UID for a node Agent, empty otherwise
+    string deployment_id = 6;
+    // ClusterID is the Kubernetes cluster UID, empty outside Kubernetes or until resolved
+    string cluster_id = 7;
 }
 
 // HealthReport represents the formatted health report structure sent to Datadog intake
