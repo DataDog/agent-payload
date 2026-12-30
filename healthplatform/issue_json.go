@@ -16,6 +16,7 @@ type issueJSON struct {
 }
 
 type issueMetadata struct {
+	DataLoss           *DataLoss           `json:"data_loss,omitempty"`
 	AutodiscoveryError *AutodiscoveryError `json:"autodiscovery_error,omitempty"`
 	SocketAccess       *SocketAccess       `json:"socket_access,omitempty"`
 	InvalidConfig      *InvalidConfig      `json:"invalid_config,omitempty"`
@@ -24,6 +25,7 @@ type issueMetadata struct {
 
 func (issue *Issue) jsonMetadata() issueMetadata {
 	return issueMetadata{
+		DataLoss:           issue.GetDataLoss(),
 		AutodiscoveryError: issue.GetAutodiscoveryError(),
 		SocketAccess:       issue.GetSocketAccess(),
 		InvalidConfig:      issue.GetInvalidConfig(),
@@ -50,6 +52,8 @@ func (issue *Issue) UnmarshalJSON(data []byte) error {
 	}
 	// Among new cases prefer typed cases in schema order, regardless of JSON key order.
 	switch {
+	case fields.DataLoss != nil && fields.DataLoss != previous.DataLoss:
+		issue.Metadata = &Issue_DataLoss{DataLoss: fields.DataLoss}
 	case fields.AutodiscoveryError != nil && fields.AutodiscoveryError != previous.AutodiscoveryError:
 		issue.Metadata = &Issue_AutodiscoveryError{AutodiscoveryError: fields.AutodiscoveryError}
 	case fields.SocketAccess != nil && fields.SocketAccess != previous.SocketAccess:
@@ -60,6 +64,46 @@ func (issue *Issue) UnmarshalJSON(data []byte) error {
 		issue.Metadata = &Issue_Attributes{Attributes: fields.Attributes}
 	default:
 		issue.Metadata = nil
+	}
+	return nil
+}
+
+type dataLossAlias DataLoss
+
+type dataLossJSON struct {
+	*dataLossAlias
+	Cause                json.RawMessage       `json:",omitempty"`
+	LogRotation          *LogRotationLoss      `json:"log_rotation,omitempty"`
+	DogstatsdClientDrops *DogstatsdClientDrops `json:"dogstatsd_client_drops,omitempty"`
+}
+
+func (loss *DataLoss) jsonFields() dataLossJSON {
+	return dataLossJSON{
+		dataLossAlias:        (*dataLossAlias)(loss),
+		LogRotation:          loss.GetLogRotation(),
+		DogstatsdClientDrops: loss.GetDogstatsdClientDrops(),
+	}
+}
+
+func (loss *DataLoss) MarshalJSON() ([]byte, error) {
+	if loss == nil {
+		return []byte("null"), nil
+	}
+	return json.Marshal(loss.jsonFields())
+}
+
+func (loss *DataLoss) UnmarshalJSON(data []byte) error {
+	fields := loss.jsonFields()
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	switch {
+	case fields.LogRotation != nil && fields.LogRotation != loss.GetLogRotation():
+		loss.Cause = &DataLoss_LogRotation{LogRotation: fields.LogRotation}
+	case fields.DogstatsdClientDrops != nil && fields.DogstatsdClientDrops != loss.GetDogstatsdClientDrops():
+		loss.Cause = &DataLoss_DogstatsdClientDrops{DogstatsdClientDrops: fields.DogstatsdClientDrops}
+	case fields.LogRotation == nil && fields.DogstatsdClientDrops == nil:
+		loss.Cause = nil
 	}
 	return nil
 }

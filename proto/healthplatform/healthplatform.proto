@@ -61,6 +61,8 @@ message Issue {
     string impact = 16;
     // Metadata provides additional information specific to the issue
     oneof metadata {
+        // DataLoss describes telemetry lost due to the issue
+        DataLoss data_loss = 15;
         // AutodiscoveryError describes an invalid annotation or template
         AutodiscoveryError autodiscovery_error = 17;
         // SocketAccess describes a failure to access one or more sockets
@@ -236,3 +238,112 @@ message PersistedIssue {
     optional string resolved_at = 4;
 }
 
+// TelemetryType identifies the kind of telemetry lost
+enum TelemetryType {
+    TELEMETRY_TYPE_UNSPECIFIED = 0;
+    TELEMETRY_TYPE_LOGS = 1;
+    TELEMETRY_TYPE_METRICS = 2;
+    TELEMETRY_TYPE_TRACES = 3;
+}
+
+// LossUnit specifies the unit of the reported loss
+enum LossUnit {
+    LOSS_UNIT_UNSPECIFIED = 0;
+    LOSS_UNIT_BYTES = 1;
+    LOSS_UNIT_METRIC_CONTEXTS = 2;
+    LOSS_UNIT_SPANS = 3;
+}
+
+// LossMeasure describes how to interpret the reported amount
+enum LossMeasure {
+    LOSS_MEASURE_UNSPECIFIED = 0;
+    // TOTAL is a running total since started_at
+    LOSS_MEASURE_TOTAL = 1;
+    // LEVEL is the value as observed, not an increment to add to earlier reports
+    LOSS_MEASURE_LEVEL = 2;
+}
+
+// DataLoss describes telemetry lost due to an issue
+message DataLoss {
+    // TelemetryType identifies the affected telemetry
+    TelemetryType telemetry_type = 1;
+    // Unit specifies what is counted
+    LossUnit unit = 2;
+    // Measure indicates whether Amount is a running total or an observed level
+    LossMeasure measure = 3;
+    // Amount is the loss expressed in Unit
+    double amount = 4;
+    // StartedAt is the first loss of this issue (RFC 3339), never process start; it resets with each new TOTAL
+    string started_at = 5;
+    // WindowSeconds is set only for a LEVEL over a rolling window (e.g., 86400 for 24 hours)
+    int64 window_seconds = 6;
+    // Sources lists the affected sources, limited by the producer
+    repeated LossSource sources = 7;
+    // Cause holds details specific to one kind of loss; readers that only need the amount can ignore it
+    oneof cause {
+        LogRotationLoss log_rotation = 8;
+        DogstatsdClientDrops dogstatsd_client_drops = 9;
+    }
+}
+
+// LossSource identifies a source of lost telemetry
+message LossSource {
+    // Name is the source name
+    string name = 1;
+    // Service is the associated service, if known
+    string service = 2;
+}
+
+// LogRotationLoss describes logs lost when files were rotated before the Agent finished reading them
+message LogRotationLoss {
+    // RecentBytes is the number of bytes lost over the last 24 hours
+    int64 recent_bytes = 1;
+    // RecentRotations is the number of rotations that lost data over the last 24 hours
+    int64 recent_rotations = 2;
+    // SourceCount is the number of distinct affected sources, including those not listed
+    int64 source_count = 3;
+    // SourceServicePairsOmitted is the number of affected source/service pairs not listed in sources
+    int64 source_service_pairs_omitted = 4;
+    // LastLossAt is the time of the most recent loss (RFC 3339), or "unknown"
+    string last_loss_at = 5;
+    // Sources lists the most affected sources over the last 24 hours, limited by the producer
+    repeated LogRotationSource sources = 6;
+}
+
+// LogRotationSource is the share of a log rotation loss for one source and service
+message LogRotationSource {
+    // Source is the log source name
+    string source = 1;
+    // Service is the associated service
+    string service = 2;
+    // Bytes is the number of bytes lost
+    int64 bytes = 3;
+    // Rotations is the number of rotations that lost data
+    int64 rotations = 4;
+}
+
+// DogstatsdClientDrops describes payloads dropped by DogStatsD clients before they reached the Agent
+message DogstatsdClientDrops {
+    // ClientLibrary is the client language tag (e.g., "go", "java", "py")
+    string client_library = 1;
+    // ClientTransport is the client transport tag (e.g., "uds", "uds-stream")
+    string client_transport = 2;
+    // AgentHostname is the hostname of the Agent receiving the payloads
+    string agent_hostname = 3;
+    // DroppedRatio is the share of payload bytes dropped during the observation period, from 0 to 1
+    double dropped_ratio = 4;
+    // DroppedRatioThreshold is the ratio above which the issue is reported
+    double dropped_ratio_threshold = 5;
+    // BytesSent is the number of bytes sent during the observation period
+    double bytes_sent = 6;
+    // BytesDropped is the number of bytes dropped during the observation period
+    double bytes_dropped = 7;
+    // BytesDroppedQueue is the part dropped by a full queue, set only by clients that report drop reasons
+    optional double bytes_dropped_queue = 8;
+    // BytesDroppedWriter is the part dropped by write errors, set only by clients that report drop reasons
+    optional double bytes_dropped_writer = 9;
+    // BytesDroppedUnclassified is the part without a known reason, set only by clients that report drop reasons
+    optional double bytes_dropped_unclassified = 10;
+    // DropReasonBreakdownComplete indicates whether the reasons account for all dropped bytes
+    bool drop_reason_breakdown_complete = 11;
+}

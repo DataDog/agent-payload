@@ -40,6 +40,7 @@ func TestIssueJSONCompatibility(t *testing.T) {
 
 func TestIssueJSONMetadataCases(t *testing.T) {
 	fixtures := map[protoreflect.Name]string{
+		"data_loss":           `{"telemetry_type":1,"unit":1,"measure":2,"amount":42.5,"window_seconds":86400,"sources":[{"name":"access","service":"web"}]}`,
 		"autodiscovery_error": `{"entity_name":"pod","error_message":"invalid","error_source":"annotation"}`,
 		"socket_access":       `{"paths":["/one","/two"],"os":"linux","integration":"docker","error":"denied"}`,
 		"invalid_config":      `{"config_path":"agent.yaml","violations":[{"path":"enabled","message":"invalid","actual_type":"string","expected_types":["bool"],"default_status":"available","default_value":false,"reverted":true}]}`,
@@ -62,22 +63,101 @@ func TestIssueJSONMetadataCases(t *testing.T) {
 			if err := json.Unmarshal([]byte(fixture), detail); err != nil {
 				t.Fatal(err)
 			}
-			data, err := json.Marshal(issue)
-			if err != nil {
-				t.Fatal(err)
-			}
 			want := `{"extra":{"custom":42,"impact":"affected"},"impact":"affected","` + string(field.Name()) + `":` + fixture + `}`
-			if string(data) != want {
-				t.Fatalf("got %s, want %s", data, want)
+			checkIssueJSON(t, issue, want)
+		})
+	}
+}
+
+func TestIssueJSONDataLossCauses(t *testing.T) {
+	fixtures := map[protoreflect.Name]string{
+		"log_rotation": `{"recent_bytes":42,"recent_rotations":3,"source_count":2,"source_service_pairs_omitted":1,` +
+			`"last_loss_at":"2026-01-02T03:04:05Z","sources":[{"source":"access","service":"web","bytes":32,"rotations":2}]}`,
+		"dogstatsd_client_drops": `{"client_library":"go","client_transport":"udp","agent_hostname":"node","dropped_ratio":0.1,` +
+			`"dropped_ratio_threshold":0.05,"bytes_sent":378,"bytes_dropped":42,"bytes_dropped_queue":0,"bytes_dropped_writer":0,` +
+			`"bytes_dropped_unclassified":42,"drop_reason_breakdown_complete":true}`,
+	}
+	extra, err := structpb.NewStruct(map[string]any{"lost": 42})
+	if err != nil {
+		t.Fatal(err)
+	}
+	fields := (&DataLoss{}).ProtoReflect().Descriptor().Oneofs().ByName("cause").Fields()
+	for index := 0; index < fields.Len(); index++ {
+		field := fields.Get(index)
+		t.Run(string(field.Name()), func(t *testing.T) {
+			fixture, ok := fixtures[field.Name()]
+			if !ok {
+				t.Fatalf("missing fixture for %s", field.Name())
 			}
-			var decoded Issue
-			if err := json.Unmarshal(data, &decoded); err != nil {
+			loss := &DataLoss{Unit: LossUnit_LOSS_UNIT_BYTES, Amount: 42}
+			cause := loss.ProtoReflect().Mutable(field).Message().Interface()
+			if err := json.Unmarshal([]byte(fixture), cause); err != nil {
 				t.Fatal(err)
 			}
-			if !proto.Equal(issue, &decoded) {
-				t.Fatalf("round trip of %s got %v, want %v", data, &decoded, issue)
-			}
+			issue := &Issue{Extra: extra, Metadata: &Issue_DataLoss{DataLoss: loss}}
+			want := `{"extra":{"lost":42},"data_loss":{"unit":1,"amount":42,"` + string(field.Name()) + `":` + fixture + `}}`
+			checkIssueJSON(t, issue, want)
+			checkIssueProto(t, issue)
 		})
+	}
+}
+
+func TestIssueJSONDropReasonPresence(t *testing.T) {
+	drops := &DogstatsdClientDrops{BytesDroppedQueue: proto.Float64(0)}
+	loss := &DataLoss{Cause: &DataLoss_DogstatsdClientDrops{DogstatsdClientDrops: drops}}
+	issue := &Issue{Metadata: &Issue_DataLoss{DataLoss: loss}}
+	checkIssueJSON(t, issue, `{"data_loss":{"dogstatsd_client_drops":{"bytes_dropped_queue":0}}}`)
+	drops.BytesDroppedQueue = nil
+	drops.BytesDroppedWriter = proto.Float64(0)
+	checkIssueJSON(t, issue, `{"data_loss":{"dogstatsd_client_drops":{"bytes_dropped_writer":0}}}`)
+}
+
+func TestIssueJSONDataLossReuse(t *testing.T) {
+	rotation := &LogRotationLoss{RecentBytes: 42}
+	loss := &DataLoss{Amount: 42, Cause: &DataLoss_LogRotation{LogRotation: rotation}}
+	issue := &Issue{Metadata: &Issue_DataLoss{DataLoss: loss}}
+	if err := json.Unmarshal([]byte(`{"data_loss":{"log_rotation":{"recent_rotations":3}}}`), issue); err != nil {
+		t.Fatal(err)
+	}
+	if issue.GetDataLoss() != loss || loss.GetLogRotation() != rotation || rotation.RecentBytes != 42 || rotation.RecentRotations != 3 {
+		t.Fatalf("partial update did not merge: %v", issue)
+	}
+	if err := json.Unmarshal([]byte(`{"data_loss":{"dogstatsd_client_drops":{}}}`), issue); err != nil {
+		t.Fatal(err)
+	}
+	if issue.GetDataLoss().GetDogstatsdClientDrops() == nil {
+		t.Fatalf("expected client drops to replace log rotation: %v", issue)
+	}
+	if err := json.Unmarshal([]byte(`{"data_loss":{"dogstatsd_client_drops":null}}`), issue); err != nil {
+		t.Fatal(err)
+	}
+	if issue.GetDataLoss() != loss || loss.Cause != nil || loss.Amount != 42 {
+		t.Fatalf("expected only the cause to be cleared: %v", issue)
+	}
+}
+
+func checkIssueJSON(t *testing.T, issue *Issue, want string) {
+	t.Helper()
+	data, err := json.Marshal(issue)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(data) != want {
+		t.Fatalf("got %s, want %s", data, want)
+	}
+	var decoded Issue
+	if err := json.Unmarshal(data, &decoded); err != nil {
+		t.Fatal(err)
+	}
+	if !proto.Equal(issue, &decoded) {
+		t.Fatalf("round trip of %s got %v, want %v", data, &decoded, issue)
+	}
+	var fromAgent Issue
+	if err := protojson.Unmarshal(data, &fromAgent); err != nil {
+		t.Fatal(err)
+	}
+	if !proto.Equal(issue, &fromAgent) {
+		t.Fatalf("protojson decoded %s as %v, want %v", data, &fromAgent, issue)
 	}
 }
 
@@ -87,12 +167,18 @@ func TestIssueExtraAndMetadataProto(t *testing.T) {
 		t.Fatal(err)
 	}
 	issue := &Issue{Extra: extra, Impact: "affected", Metadata: &Issue_SocketAccess{SocketAccess: &SocketAccess{Error: "denied"}}}
+	checkIssueProto(t, issue)
+}
+
+func checkIssueProto(t *testing.T, issue *Issue) {
+	t.Helper()
 	for _, codec := range []struct {
 		name      string
 		marshal   func(proto.Message) ([]byte, error)
 		unmarshal func([]byte, proto.Message) error
 	}{
 		{"protojson", protojson.Marshal, protojson.Unmarshal},
+		{"protojson_proto_names", protojson.MarshalOptions{UseProtoNames: true}.Marshal, protojson.Unmarshal},
 		{"binary", proto.Marshal, proto.Unmarshal},
 	} {
 		t.Run(codec.name, func(t *testing.T) {
