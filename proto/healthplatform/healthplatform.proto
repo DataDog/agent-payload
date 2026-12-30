@@ -47,7 +47,7 @@ message Issue {
     // Source is the sub-agent or product that reported the issue
     // (e.g., "logs", "apm", "error-tracking", "network-monitoring")
     string source = 9;
-    // Extra is being replaced by details but is still sent unchanged during the migration
+    // Extra is being replaced by metadata but is still sent unchanged during the migration
     google.protobuf.Struct extra = 10;
     // Remediation provides steps to fix the issue
     Remediation remediation = 11;
@@ -59,16 +59,16 @@ message Issue {
     string issue_type = 14;
     // Impact describes how the issue affects the user
     string impact = 16;
-    // Details provides additional information specific to the issue
-    oneof details {
+    // Metadata provides additional information specific to the issue
+    oneof metadata {
         // AutodiscoveryError describes an invalid annotation or template
         AutodiscoveryError autodiscovery_error = 17;
         // SocketAccess describes a failure to access one or more sockets
         SocketAccess socket_access = 18;
         // InvalidConfig describes validation failures in a configuration file
         InvalidConfig invalid_config = 19;
-        // UntypedDetails holds extra without impact, deployment_id or cluster_id for issues without a typed case
-        google.protobuf.Struct untyped_details = 20;
+        // Attributes holds extra without impact, deployment_id or cluster_id for issues without a typed case
+        google.protobuf.Struct attributes = 20;
     }
 }
 

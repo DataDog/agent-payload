@@ -38,18 +38,18 @@ func TestIssueJSONCompatibility(t *testing.T) {
 	}
 }
 
-func TestIssueJSONDetailsCases(t *testing.T) {
+func TestIssueJSONMetadataCases(t *testing.T) {
 	fixtures := map[protoreflect.Name]string{
 		"autodiscovery_error": `{"entity_name":"pod","error_message":"invalid","error_source":"annotation"}`,
 		"socket_access":       `{"paths":["/one","/two"],"os":"linux","integration":"docker","error":"denied"}`,
 		"invalid_config":      `{"config_path":"agent.yaml","violations":[{"path":"enabled","message":"invalid","actual_type":"string","expected_types":["bool"],"default_status":"available","default_value":false,"reverted":true}]}`,
-		"untyped_details":     `{"custom":42}`,
+		"attributes":          `{"custom":42}`,
 	}
 	extra, err := structpb.NewStruct(map[string]any{"impact": "affected", "custom": 42})
 	if err != nil {
 		t.Fatal(err)
 	}
-	fields := (&Issue{}).ProtoReflect().Descriptor().Oneofs().ByName("details").Fields()
+	fields := (&Issue{}).ProtoReflect().Descriptor().Oneofs().ByName("metadata").Fields()
 	for index := 0; index < fields.Len(); index++ {
 		field := fields.Get(index)
 		t.Run(string(field.Name()), func(t *testing.T) {
@@ -81,12 +81,12 @@ func TestIssueJSONDetailsCases(t *testing.T) {
 	}
 }
 
-func TestIssueExtraAndDetailsProto(t *testing.T) {
+func TestIssueExtraAndMetadataProto(t *testing.T) {
 	extra, err := structpb.NewStruct(map[string]any{"error": "denied", "impact": "affected"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	issue := &Issue{Extra: extra, Impact: "affected", Details: &Issue_SocketAccess{SocketAccess: &SocketAccess{Error: "denied"}}}
+	issue := &Issue{Extra: extra, Impact: "affected", Metadata: &Issue_SocketAccess{SocketAccess: &SocketAccess{Error: "denied"}}}
 	for _, codec := range []struct {
 		name      string
 		marshal   func(proto.Message) ([]byte, error)
@@ -113,8 +113,8 @@ func TestIssueExtraAndDetailsProto(t *testing.T) {
 
 func TestIssueJSONMultipleCases(t *testing.T) {
 	for _, input := range []string{
-		`{"untyped_details":{},"invalid_config":{},"socket_access":{"error":"denied"}}`,
-		`{"socket_access":{"error":"denied"},"invalid_config":{},"untyped_details":{}}`,
+		`{"attributes":{},"invalid_config":{},"socket_access":{"error":"denied"}}`,
+		`{"socket_access":{"error":"denied"},"invalid_config":{},"attributes":{}}`,
 	} {
 		var issue Issue
 		if err := json.Unmarshal([]byte(input), &issue); err != nil {
@@ -132,8 +132,8 @@ func TestIssueJSONReuse(t *testing.T) {
 		t.Fatalf("nil Issue: got %s, %v", data, err)
 	}
 	socket := &SocketAccess{Paths: []string{"/one"}, Error: "unavailable"}
-	issue = &Issue{Id: "original", Details: &Issue_SocketAccess{SocketAccess: socket}}
-	for _, input := range []string{`null`, `{"unknown":true,"Details":{"future":{}}}`, `{"title":"updated","untyped_details":null}`} {
+	issue = &Issue{Id: "original", Metadata: &Issue_SocketAccess{SocketAccess: socket}}
+	for _, input := range []string{`null`, `{"unknown":true,"Metadata":{"future":{}}}`, `{"title":"updated","attributes":null}`} {
 		if err := json.Unmarshal([]byte(input), issue); err != nil {
 			t.Fatal(err)
 		}
@@ -153,16 +153,16 @@ func TestIssueJSONReuse(t *testing.T) {
 	if issue.Extra == nil || issue.GetSocketAccess() != socket {
 		t.Fatalf("extra should coexist with socket_access: %v", issue)
 	}
-	if err := json.Unmarshal([]byte(`{"untyped_details":{"custom":42}}`), issue); err != nil {
+	if err := json.Unmarshal([]byte(`{"attributes":{"custom":42}}`), issue); err != nil {
 		t.Fatal(err)
 	}
-	if issue.GetUntypedDetails() == nil || issue.Extra == nil {
-		t.Fatalf("expected untyped_details to replace socket_access only: %v", issue)
+	if issue.GetAttributes() == nil || issue.Extra == nil {
+		t.Fatalf("expected attributes to replace socket_access only: %v", issue)
 	}
-	if err := json.Unmarshal([]byte(`{"untyped_details":null}`), issue); err != nil {
+	if err := json.Unmarshal([]byte(`{"attributes":null}`), issue); err != nil {
 		t.Fatal(err)
 	}
-	if issue.Details != nil || issue.Extra == nil || issue.Id != "original" {
-		t.Fatalf("expected only untyped_details to be cleared: %v", issue)
+	if issue.Metadata != nil || issue.Extra == nil || issue.Id != "original" {
+		t.Fatalf("expected only attributes to be cleared: %v", issue)
 	}
 }
