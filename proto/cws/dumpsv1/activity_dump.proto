@@ -167,6 +167,7 @@ message MountNode {
 
     uint32 mount_flags = 5;
     bool base_namespace = 6;
+    bool written = 7;
 }
 
 message ProcessActivityNode {
